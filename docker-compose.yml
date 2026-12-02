@@ -1,0 +1,11 @@
+services:
+  apron:
+    build: ./app
+    container_name: apron
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - TZ=Etc/UTC                # change to yours, e.g. America/New_York
+    volumes:
+      - ./data:/data              # recipes, photos and household data live here

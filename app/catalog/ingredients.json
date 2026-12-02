@@ -1,0 +1,3579 @@
+{
+"acorn squash": {
+"aisle": "Produce",
+"shelf_days": 30,
+"type": "vegetable"
+},
+"active dry yeast": {
+"aisle": "Baking",
+"aka": [
+"yeast"
+],
+"shelf_days": 365,
+"type": "baking"
+},
+"agave": {
+"aisle": "Sauces & condiments",
+"aka": [
+"agave nectar"
+],
+"shelf_days": 365,
+"type": "condiment"
+},
+"all-purpose flour": {
+"aisle": "Baking",
+"aka": [
+"flour",
+"ap flour"
+],
+"pack": {
+"label": "5 lb bag",
+"size": 288,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "baking"
+},
+"ancho chile powder": {
+"aisle": "Spices & blends",
+"aka": [
+"ancho powder"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"apple cider vinegar": {
+"aisle": "Sauces & condiments",
+"aka": [
+"cider vinegar"
+],
+"pack": {
+"label": "16 oz bottle",
+"size": 32,
+"unit": "Tbsp"
+},
+"shelf_days": 730,
+"type": "vinegar"
+},
+"apples": {
+"aisle": "Produce",
+"aka": [
+"apple"
+],
+"pack": {
+"label": "3 lb bag (about 6)",
+"size": 6,
+"unit": ""
+},
+"shelf_days": 30,
+"type": "fruit"
+},
+"artichoke hearts": {
+"aisle": "Canned & jarred",
+"shelf_days": 730,
+"type": "canned"
+},
+"artichokes": {
+"aisle": "Produce",
+"aka": [
+"artichoke"
+],
+"shelf_days": 7,
+"type": "vegetable"
+},
+"arugula": {
+"aisle": "Produce",
+"aka": [
+"rocket"
+],
+"pack": {
+"label": "5 oz clamshell",
+"size": 5,
+"unit": "oz"
+},
+"shelf_days": 4,
+"type": "vegetable"
+},
+"asparagus": {
+"aisle": "Produce",
+"pack": {
+"label": "1 lb bunch",
+"size": 16,
+"unit": "oz"
+},
+"shelf_days": 5,
+"type": "vegetable"
+},
+"avocado oil": {
+"aisle": "Sauces & condiments",
+"shelf_days": 365,
+"type": "oil"
+},
+"avocados": {
+"aisle": "Produce",
+"aka": [
+"avocado"
+],
+"pack": {
+"label": "1 each",
+"size": 1,
+"unit": ""
+},
+"shelf_days": 5,
+"type": "vegetable"
+},
+"baby bok choy": {
+"aisle": "Produce",
+"aka": [
+"bok choy"
+],
+"pack": {
+"label": "1 lb pack",
+"size": 16,
+"unit": "oz"
+},
+"shelf_days": 5,
+"type": "vegetable"
+},
+"baby spinach": {
+"aisle": "Produce",
+"aka": [
+"spinach"
+],
+"pack": {
+"label": "5 oz clamshell",
+"size": 5,
+"unit": "oz"
+},
+"shelf_days": 5,
+"type": "vegetable"
+},
+"bacon": {
+"aisle": "Meat & seafood",
+"aka": [
+"bacon slices"
+],
+"pack": {
+"label": "12 oz pack",
+"size": 12,
+"unit": "oz"
+},
+"shelf_days": 7,
+"type": "meat"
+},
+"baguettes": {
+"aisle": "Bakery & tortillas",
+"aka": [
+"baguette",
+"french bread"
+],
+"pack": {
+"label": "1 loaf",
+"size": 1,
+"unit": ""
+},
+"shelf_days": 3,
+"type": "bread"
+},
+"baking powder": {
+"aisle": "Baking",
+"shelf_days": 365,
+"type": "baking"
+},
+"baking soda": {
+"aisle": "Baking",
+"aka": [
+"bicarbonate of soda"
+],
+"shelf_days": 365,
+"type": "baking"
+},
+"balsamic vinegar": {
+"aisle": "Sauces & condiments",
+"aka": [
+"balsamic"
+],
+"pack": {
+"label": "17 oz bottle",
+"size": 34,
+"unit": "Tbsp"
+},
+"shelf_days": 730,
+"type": "vinegar"
+},
+"bananas": {
+"aisle": "Produce",
+"aka": [
+"banana"
+],
+"shelf_days": 5,
+"type": "fruit"
+},
+"barbecue sauce": {
+"aisle": "Sauces & condiments",
+"aka": [
+"bbq sauce"
+],
+"pack": {
+"label": "18 oz bottle",
+"size": 2,
+"unit": "cup"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"basil": {
+"aisle": "Produce",
+"aka": [
+"fresh basil",
+"basil leaves"
+],
+"shelf_days": 5,
+"type": "herb"
+},
+"basil pesto": {
+"aisle": "Sauces & condiments",
+"aka": [
+"pesto"
+],
+"pack": {
+"label": "6 oz tub",
+"size": 0.75,
+"unit": "cup"
+},
+"shelf_days": 14,
+"type": "condiment"
+},
+"bay leaves": {
+"aisle": "Spices & blends",
+"aka": [
+"bay leaf"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"beef broth": {
+"aisle": "Canned & jarred",
+"aka": [
+"beef stock"
+],
+"shelf_days": 365,
+"type": "canned"
+},
+"beef chuck": {
+"aisle": "Meat & seafood",
+"aka": [
+"chuck roast",
+"stew beef"
+],
+"shelf_days": 3,
+"type": "meat"
+},
+"beets": {
+"aisle": "Produce",
+"aka": [
+"beet"
+],
+"shelf_days": 21,
+"type": "vegetable"
+},
+"bell peppers": {
+"aisle": "Produce",
+"aka": [
+"bell pepper",
+"red bell pepper",
+"green bell pepper",
+"sweet pepper"
+],
+"pack": {
+"label": "1 each",
+"size": 1,
+"unit": ""
+},
+"shelf_days": 7,
+"type": "vegetable"
+},
+"black beans": {
+"aisle": "Canned & jarred",
+"aka": [
+"canned black beans"
+],
+"pack": {
+"label": "15 oz can",
+"size": 1,
+"unit": "can"
+},
+"shelf_days": 730,
+"type": "canned"
+},
+"black pepper": {
+"aisle": "Spices & blends",
+"aka": [
+"pepper",
+"ground black pepper",
+"freshly ground black pepper"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"black sesame seeds": {
+"aisle": "Spices & blends",
+"shelf_days": 730,
+"type": "spice"
+},
+"black vinegar": {
+"aisle": "Sauces & condiments",
+"aka": [
+"chinkiang vinegar"
+],
+"pack": {
+"label": "17 oz bottle",
+"size": 34,
+"unit": "Tbsp"
+},
+"shelf_days": 730,
+"type": "vinegar"
+},
+"blue cheese": {
+"aisle": "Dairy & eggs",
+"aka": [
+"gorgonzola",
+"crumbled blue cheese"
+],
+"shelf_days": 21,
+"type": "cheese"
+},
+"blueberries": {
+"aisle": "Produce",
+"shelf_days": 5,
+"type": "fruit"
+},
+"bread flour": {
+"aisle": "Baking",
+"shelf_days": 365,
+"type": "baking"
+},
+"breadcrumbs": {
+"aisle": "Baking",
+"aka": [
+"bread crumbs",
+"italian breadcrumbs"
+],
+"shelf_days": 365,
+"type": "baking"
+},
+"brioche buns": {
+"aisle": "Bakery & tortillas",
+"shelf_days": 7,
+"type": "bread"
+},
+"broccoli": {
+"aisle": "Produce",
+"aka": [
+"broccoli florets",
+"broccoli crowns"
+],
+"pack": {
+"label": "1 crown bunch (about 1 lb)",
+"size": 1,
+"unit": "lb"
+},
+"shelf_days": 7,
+"type": "vegetable"
+},
+"brown rice": {
+"aisle": "Pasta, rice & grains",
+"pack": {
+"label": "2 lb bag",
+"size": 4.5,
+"unit": "cup"
+},
+"shelf_days": 365,
+"type": "grain"
+},
+"brussels sprouts": {
+"aisle": "Produce",
+"aka": [
+"brussels sprout"
+],
+"pack": {
+"label": "1 lb bag",
+"size": 1,
+"unit": "lb"
+},
+"shelf_days": 10,
+"type": "vegetable"
+},
+"bulgur": {
+"aisle": "Pasta, rice & grains",
+"aka": [
+"bulgur wheat"
+],
+"shelf_days": 365,
+"type": "grain"
+},
+"burger buns": {
+"aisle": "Bakery & tortillas",
+"aka": [
+"hamburger buns",
+"buns"
+],
+"shelf_days": 7,
+"type": "bread"
+},
+"burrata": {
+"aisle": "Dairy & eggs",
+"shelf_days": 5,
+"type": "cheese"
+},
+"butter": {
+"aisle": "Dairy & eggs",
+"aka": [
+"unsalted butter",
+"salted butter"
+],
+"pack": {
+"label": "1 lb (4 sticks)",
+"size": 16,
+"unit": "oz"
+},
+"shelf_days": 60,
+"type": "dairy"
+},
+"butter lettuce": {
+"aisle": "Produce",
+"aka": [
+"bibb lettuce"
+],
+"pack": {
+"label": "1 head",
+"size": 1,
+"unit": "head"
+},
+"shelf_days": 5,
+"type": "vegetable"
+},
+"buttermilk": {
+"aisle": "Dairy & eggs",
+"pack": {
+"label": "1 qt carton",
+"size": 4,
+"unit": "cup"
+},
+"shelf_days": 10,
+"type": "dairy"
+},
+"butternut squash": {
+"aisle": "Produce",
+"shelf_days": 30,
+"type": "vegetable"
+},
+"cabbage": {
+"aisle": "Produce",
+"aka": [
+"green cabbage"
+],
+"shelf_days": 21,
+"type": "vegetable"
+},
+"cajun seasoning": {
+"aisle": "Spices & blends",
+"aka": [
+"creole seasoning"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"calabrian chile paste": {
+"aisle": "Sauces & condiments",
+"aka": [
+"calabrian chiles"
+],
+"pack": {
+"label": "4 oz jar",
+"size": 24,
+"unit": "tsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"canned tuna": {
+"aisle": "Meat & seafood",
+"aka": [
+"tuna",
+"tinned tuna"
+],
+"shelf_days": 730,
+"type": "seafood"
+},
+"cannellini beans": {
+"aisle": "Canned & jarred",
+"aka": [
+"white beans",
+"great northern beans"
+],
+"shelf_days": 730,
+"type": "canned"
+},
+"capers": {
+"aisle": "Canned & jarred",
+"pack": {
+"label": "3.5 oz jar",
+"size": 7,
+"unit": "Tbsp"
+},
+"shelf_days": 730,
+"type": "canned"
+},
+"carnaroli rice": {
+"aisle": "Pasta, rice & grains",
+"aka": [
+"arborio rice",
+"risotto rice"
+],
+"pack": {
+"label": "1 lb bag",
+"size": 2.25,
+"unit": "cup"
+},
+"shelf_days": 365,
+"type": "grain"
+},
+"carrots": {
+"aisle": "Produce",
+"aka": [
+"carrot"
+],
+"pack": {
+"label": "1 lb bag",
+"size": 16,
+"unit": "oz"
+},
+"shelf_days": 21,
+"type": "vegetable"
+},
+"cashews": {
+"aisle": "Nuts & dried fruit",
+"aka": [
+"roasted cashews"
+],
+"shelf_days": 180,
+"type": "nut"
+},
+"castelvetrano olives": {
+"aisle": "Canned & jarred",
+"aka": [
+"green olives"
+],
+"pack": {
+"label": "10 oz jar",
+"size": 10,
+"unit": "oz"
+},
+"shelf_days": 730,
+"type": "canned"
+},
+"cauliflower": {
+"aisle": "Produce",
+"aka": [
+"cauliflower florets"
+],
+"shelf_days": 7,
+"type": "vegetable"
+},
+"cayenne pepper": {
+"aisle": "Spices & blends",
+"aka": [
+"cayenne",
+"ground cayenne"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"celery": {
+"aisle": "Produce",
+"aka": [
+"celery stalks",
+"celery stalk"
+],
+"pack": {
+"label": "1 bunch (about 10 stalks)",
+"size": 10,
+"unit": "stalk"
+},
+"shelf_days": 14,
+"type": "vegetable"
+},
+"challah buns": {
+"aisle": "Bakery & tortillas",
+"pack": {
+"label": "4 pack",
+"size": 4,
+"unit": ""
+},
+"shelf_days": 5,
+"type": "bread"
+},
+"cheddar cheese": {
+"aisle": "Dairy & eggs",
+"aka": [
+"cheddar",
+"sharp cheddar",
+"shredded cheddar"
+],
+"shelf_days": 30,
+"type": "cheese"
+},
+"chicken bone broth": {
+"aisle": "Canned & jarred",
+"aka": [
+"chicken broth",
+"chicken stock"
+],
+"pack": {
+"label": "32 oz carton",
+"size": 4,
+"unit": "cup"
+},
+"shelf_days": 365,
+"type": "canned"
+},
+"chicken breasts": {
+"aisle": "Meat & seafood",
+"aka": [
+"boneless skinless chicken breasts",
+"chicken breast"
+],
+"pack": {
+"label": "1.5 lb pack",
+"size": 24,
+"unit": "oz"
+},
+"shelf_days": 2,
+"type": "meat"
+},
+"chicken drumsticks": {
+"aisle": "Meat & seafood",
+"aka": [
+"drumsticks"
+],
+"shelf_days": 2,
+"type": "meat"
+},
+"chicken thighs": {
+"aisle": "Meat & seafood",
+"aka": [
+"boneless skinless chicken thighs",
+"chicken thigh"
+],
+"pack": {
+"label": "pack of about 6",
+"size": 6,
+"unit": ""
+},
+"shelf_days": 2,
+"type": "meat"
+},
+"chicken wings": {
+"aisle": "Meat & seafood",
+"aka": [
+"wings"
+],
+"shelf_days": 2,
+"type": "meat"
+},
+"chickpeas": {
+"aisle": "Canned & jarred",
+"aka": [
+"garbanzo beans",
+"garbanzos"
+],
+"pack": {
+"label": "15 oz can",
+"size": 1,
+"unit": "can"
+},
+"shelf_days": 730,
+"type": "canned"
+},
+"chili crisp": {
+"aisle": "Sauces & condiments",
+"aka": [
+"chili oil crisp"
+],
+"pack": {
+"label": "7.4 oz jar",
+"size": 42,
+"unit": "tsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"chili powder": {
+"aisle": "Spices & blends",
+"shelf_days": 730,
+"type": "spice"
+},
+"chipotle chile paste": {
+"aisle": "Sauces & condiments",
+"pack": {
+"label": "7 oz can chipotles in adobo",
+"size": 40,
+"unit": "tsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"chipotle chile powder": {
+"aisle": "Spices & blends",
+"aka": [
+"chipotle powder"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"chipotle peppers in adobo": {
+"aisle": "Canned & jarred",
+"aka": [
+"chipotles in adobo"
+],
+"shelf_days": 365,
+"type": "canned"
+},
+"chives": {
+"aisle": "Produce",
+"aka": [
+"fresh chives"
+],
+"shelf_days": 5,
+"type": "herb"
+},
+"chocolate chips": {
+"aisle": "Baking",
+"aka": [
+"semisweet chocolate chips"
+],
+"shelf_days": 365,
+"type": "baking"
+},
+"ciabatta": {
+"aisle": "Bakery & tortillas",
+"aka": [
+"ciabatta rolls"
+],
+"shelf_days": 4,
+"type": "bread"
+},
+"cilantro": {
+"aisle": "Produce",
+"aka": [
+"coriander leaves",
+"fresh cilantro"
+],
+"shelf_days": 5,
+"type": "herb"
+},
+"cinnamon sticks": {
+"aisle": "Spices & blends",
+"shelf_days": 730,
+"type": "spice"
+},
+"clams": {
+"aisle": "Meat & seafood",
+"shelf_days": 1,
+"type": "seafood"
+},
+"cocoa powder": {
+"aisle": "Baking",
+"aka": [
+"unsweetened cocoa"
+],
+"shelf_days": 365,
+"type": "baking"
+},
+"coconut milk": {
+"aisle": "Canned & jarred",
+"aka": [
+"canned coconut milk"
+],
+"shelf_days": 730,
+"type": "canned"
+},
+"coconut oil": {
+"aisle": "Sauces & condiments",
+"shelf_days": 365,
+"type": "oil"
+},
+"cod fillets": {
+"aisle": "Meat & seafood",
+"aka": [
+"cod",
+"cod fillet"
+],
+"pack": {
+"label": "1 lb (about 4 fillets)",
+"size": 4,
+"unit": "fillet"
+},
+"shelf_days": 2,
+"type": "seafood"
+},
+"cooking spray": {
+"aisle": "Sauces & condiments",
+"aka": [
+"nonstick spray"
+],
+"shelf_days": 365,
+"type": "oil"
+},
+"coriander": {
+"aisle": "Spices & blends",
+"aka": [
+"ground coriander"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"coriander seeds": {
+"aisle": "Spices & blends",
+"shelf_days": 730,
+"type": "spice"
+},
+"corn": {
+"aisle": "Produce",
+"aka": [
+"corn on the cob",
+"ears of corn"
+],
+"pack": {
+"label": "4 ears",
+"size": 4,
+"unit": "ear"
+},
+"shelf_days": 3,
+"type": "vegetable"
+},
+"corn tortillas": {
+"aisle": "Bakery & tortillas",
+"aka": [
+"corn tortilla"
+],
+"shelf_days": 14,
+"type": "bread"
+},
+"cornstarch": {
+"aisle": "Baking",
+"aka": [
+"corn starch"
+],
+"pack": {
+"label": "16 oz box",
+"size": 3.5,
+"unit": "cup"
+},
+"shelf_days": 365,
+"type": "baking"
+},
+"cotija cheese": {
+"aisle": "Dairy & eggs",
+"aka": [
+"cotija"
+],
+"shelf_days": 21,
+"type": "cheese"
+},
+"couscous": {
+"aisle": "Pasta, rice & grains",
+"pack": {
+"label": "5.8 oz box",
+"size": 1,
+"unit": "cup"
+},
+"shelf_days": 365,
+"type": "grain"
+},
+"crab meat": {
+"aisle": "Meat & seafood",
+"aka": [
+"lump crab"
+],
+"shelf_days": 3,
+"type": "seafood"
+},
+"cream cheese": {
+"aisle": "Dairy & eggs",
+"shelf_days": 14,
+"type": "dairy"
+},
+"creme fraiche": {
+"aisle": "Dairy & eggs",
+"aka": [
+"crème fraîche"
+],
+"pack": {
+"label": "8 oz tub",
+"size": 16,
+"unit": "Tbsp"
+},
+"shelf_days": 14,
+"type": "dairy"
+},
+"crushed red pepper flakes": {
+"aisle": "Spices & blends",
+"aka": [
+"red pepper flakes",
+"chili flakes",
+"chile flakes"
+],
+"pack": {
+"label": "1.5 oz jar",
+"size": 19,
+"unit": "tsp"
+},
+"shelf_days": 730,
+"type": "spice"
+},
+"crushed tomatoes": {
+"aisle": "Canned & jarred",
+"aka": [
+"canned crushed tomatoes"
+],
+"shelf_days": 730,
+"type": "canned"
+},
+"cucumbers": {
+"aisle": "Produce",
+"aka": [
+"cucumber",
+"english cucumber"
+],
+"shelf_days": 7,
+"type": "vegetable"
+},
+"cumin": {
+"aisle": "Spices & blends",
+"aka": [
+"ground cumin"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"cumin seeds": {
+"aisle": "Spices & blends",
+"aka": [
+"whole cumin"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"curry powder": {
+"aisle": "Spices & blends",
+"aka": [
+"madras curry powder"
+],
+"pack": {
+"label": "2 oz jar",
+"size": 25,
+"unit": "tsp"
+},
+"shelf_days": 730,
+"type": "spice"
+},
+"deli turkey": {
+"aisle": "Meat & seafood",
+"aka": [
+"sliced turkey"
+],
+"shelf_days": 5,
+"type": "meat"
+},
+"diced tomatoes": {
+"aisle": "Canned & jarred",
+"aka": [
+"canned diced tomatoes"
+],
+"shelf_days": 730,
+"type": "canned"
+},
+"dijon mustard": {
+"aisle": "Sauces & condiments",
+"aka": [
+"dijon"
+],
+"pack": {
+"label": "8 oz jar",
+"size": 16,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"dill": {
+"aisle": "Produce",
+"aka": [
+"fresh dill"
+],
+"shelf_days": 5,
+"type": "herb"
+},
+"dried apricots": {
+"aisle": "Nuts & dried fruit",
+"shelf_days": 180,
+"type": "nut"
+},
+"dried basil": {
+"aisle": "Spices & blends",
+"shelf_days": 730,
+"type": "spice"
+},
+"dried chiles": {
+"aisle": "Spices & blends",
+"aka": [
+"dried red chiles",
+"arbol chiles"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"dried cranberries": {
+"aisle": "Nuts & dried fruit",
+"aka": [
+"craisins"
+],
+"shelf_days": 180,
+"type": "nut"
+},
+"dried currants": {
+"aisle": "Nuts & dried fruit",
+"aka": [
+"currants"
+],
+"pack": {
+"label": "4 oz box",
+"size": 12,
+"unit": "Tbsp"
+},
+"shelf_days": 180,
+"type": "nut"
+},
+"dried figs": {
+"aisle": "Nuts & dried fruit",
+"pack": {
+"label": "8 oz pack (about 16)",
+"size": 16,
+"unit": ""
+},
+"shelf_days": 180,
+"type": "nut"
+},
+"dried oregano": {
+"aisle": "Spices & blends",
+"pack": {
+"label": "0.75 oz jar",
+"size": 20,
+"unit": "tsp"
+},
+"shelf_days": 730,
+"type": "spice"
+},
+"dried rosemary": {
+"aisle": "Spices & blends",
+"shelf_days": 730,
+"type": "spice"
+},
+"dried thyme": {
+"aisle": "Spices & blends",
+"shelf_days": 730,
+"type": "spice"
+},
+"dry red wine": {
+"aisle": "Sauces & condiments",
+"aka": [
+"red wine"
+],
+"shelf_days": 30,
+"type": "vinegar"
+},
+"dry white wine": {
+"aisle": "Sauces & condiments",
+"aka": [
+"white wine"
+],
+"shelf_days": 30,
+"type": "vinegar"
+},
+"egg noodles": {
+"aisle": "Pasta, rice & grains",
+"shelf_days": 365,
+"type": "pasta"
+},
+"eggplant": {
+"aisle": "Produce",
+"aka": [
+"aubergine",
+"eggplants"
+],
+"shelf_days": 7,
+"type": "vegetable"
+},
+"eggs": {
+"aisle": "Produce",
+"aka": [
+"egg",
+"large eggs"
+],
+"pack": {
+"label": "1 dozen",
+"size": 12,
+"unit": ""
+},
+"shelf_days": 28,
+"type": "protein"
+},
+"english muffins": {
+"aisle": "Bakery & tortillas",
+"shelf_days": 10,
+"type": "bread"
+},
+"everything bagel seasoning": {
+"aisle": "Spices & blends",
+"shelf_days": 730,
+"type": "spice"
+},
+"extra firm tofu": {
+"aisle": "Produce",
+"aka": [
+"tofu",
+"firm tofu"
+],
+"pack": {
+"label": "14 oz block",
+"size": 14,
+"unit": "oz"
+},
+"shelf_days": 7,
+"type": "protein"
+},
+"farro": {
+"aisle": "Pasta, rice & grains",
+"pack": {
+"label": "1 lb bag",
+"size": 2.5,
+"unit": "cup"
+},
+"shelf_days": 365,
+"type": "grain"
+},
+"fennel": {
+"aisle": "Produce",
+"aka": [
+"fennel bulb"
+],
+"shelf_days": 10,
+"type": "vegetable"
+},
+"fennel seeds": {
+"aisle": "Spices & blends",
+"shelf_days": 730,
+"type": "spice"
+},
+"feta cheese": {
+"aisle": "Dairy & eggs",
+"aka": [
+"feta",
+"crumbled feta"
+],
+"pack": {
+"label": "6 oz block",
+"size": 6,
+"unit": "oz"
+},
+"shelf_days": 14,
+"type": "cheese"
+},
+"fettuccine": {
+"aisle": "Pasta, rice & grains",
+"pack": {
+"label": "1 lb box",
+"size": 1,
+"unit": "lb"
+},
+"shelf_days": 365,
+"type": "pasta"
+},
+"fingerling potatoes": {
+"aisle": "Produce",
+"shelf_days": 21,
+"type": "vegetable"
+},
+"fish sauce": {
+"aisle": "Sauces & condiments",
+"shelf_days": 365,
+"type": "condiment"
+},
+"five spice powder": {
+"aisle": "Spices & blends",
+"aka": [
+"chinese five spice"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"flank steak": {
+"aisle": "Meat & seafood",
+"pack": {
+"label": "1 steak (about 1.5 lb)",
+"size": 1,
+"unit": ""
+},
+"shelf_days": 2,
+"type": "meat"
+},
+"flour tortillas": {
+"aisle": "Bakery & tortillas",
+"aka": [
+"tortillas",
+"flour tortilla"
+],
+"pack": {
+"label": "10 count pack",
+"size": 10,
+"unit": ""
+},
+"shelf_days": 14,
+"type": "bread"
+},
+"fresh mozzarella": {
+"aisle": "Dairy & eggs",
+"aka": [
+"mozzarella balls",
+"bocconcini"
+],
+"shelf_days": 7,
+"type": "cheese"
+},
+"fresh pasta": {
+"aisle": "Pasta, rice & grains",
+"aka": [
+"fresh fettuccine"
+],
+"shelf_days": 14,
+"type": "pasta"
+},
+"frozen corn": {
+"aisle": "Frozen",
+"shelf_days": 180,
+"type": "frozen"
+},
+"frozen dumplings": {
+"aisle": "Frozen",
+"aka": [
+"potstickers"
+],
+"shelf_days": 180,
+"type": "frozen"
+},
+"frozen edamame": {
+"aisle": "Frozen",
+"aka": [
+"edamame",
+"shelled edamame"
+],
+"shelf_days": 180,
+"type": "frozen"
+},
+"frozen peas": {
+"aisle": "Frozen",
+"shelf_days": 180,
+"type": "frozen"
+},
+"frozen spinach": {
+"aisle": "Frozen",
+"shelf_days": 180,
+"type": "frozen"
+},
+"fusilli": {
+"aisle": "Pasta, rice & grains",
+"aka": [
+"rotini"
+],
+"shelf_days": 365,
+"type": "pasta"
+},
+"garam masala": {
+"aisle": "Spices & blends",
+"shelf_days": 730,
+"type": "spice"
+},
+"garlic": {
+"aisle": "Produce",
+"aka": [
+"garlic cloves",
+"clove garlic",
+"cloves garlic",
+"head of garlic"
+],
+"pack": {
+"label": "1 head (about 10 cloves)",
+"size": 10,
+"unit": "clove"
+},
+"shelf_days": 60,
+"type": "vegetable"
+},
+"garlic powder": {
+"aisle": "Spices & blends",
+"aka": [
+"granulated garlic"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"ginger": {
+"aisle": "Produce",
+"aka": [
+"fresh ginger",
+"ginger root"
+],
+"pack": {
+"label": "1 knob (about 4 pieces)",
+"size": 4,
+"unit": "piece"
+},
+"shelf_days": 21,
+"type": "vegetable"
+},
+"gnocchi": {
+"aisle": "Pasta, rice & grains",
+"aka": [
+"potato gnocchi"
+],
+"pack": {
+"label": "1 lb pack",
+"size": 1,
+"unit": "lb"
+},
+"shelf_days": 60,
+"type": "pasta"
+},
+"goat cheese": {
+"aisle": "Dairy & eggs",
+"aka": [
+"chevre",
+"chèvre"
+],
+"pack": {
+"label": "4 oz log",
+"size": 4,
+"unit": "oz"
+},
+"shelf_days": 14,
+"type": "cheese"
+},
+"gochujang": {
+"aisle": "Sauces & condiments",
+"aka": [
+"korean chili paste"
+],
+"pack": {
+"label": "7 oz tub",
+"size": 42,
+"unit": "tsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"golden raisins": {
+"aisle": "Nuts & dried fruit",
+"aka": [
+"raisins"
+],
+"pack": {
+"label": "12 oz box",
+"size": 36,
+"unit": "Tbsp"
+},
+"shelf_days": 180,
+"type": "nut"
+},
+"grape tomatoes": {
+"aisle": "Produce",
+"aka": [
+"cherry tomatoes",
+"grape tomato"
+],
+"pack": {
+"label": "10 oz pint",
+"size": 10,
+"unit": "oz"
+},
+"shelf_days": 7,
+"type": "vegetable"
+},
+"grapes": {
+"aisle": "Produce",
+"shelf_days": 7,
+"type": "fruit"
+},
+"greek yogurt": {
+"aisle": "Dairy & eggs",
+"aka": [
+"plain greek yogurt",
+"yogurt"
+],
+"pack": {
+"label": "32 oz tub",
+"size": 4,
+"unit": "cup"
+},
+"shelf_days": 14,
+"type": "dairy"
+},
+"green beans": {
+"aisle": "Produce",
+"aka": [
+"haricots verts",
+"string beans"
+],
+"pack": {
+"label": "12 oz bag",
+"size": 12,
+"unit": "oz"
+},
+"shelf_days": 7,
+"type": "vegetable"
+},
+"green curry paste": {
+"aisle": "Sauces & condiments",
+"shelf_days": 365,
+"type": "condiment"
+},
+"ground allspice": {
+"aisle": "Spices & blends",
+"aka": [
+"allspice"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"ground beef": {
+"aisle": "Meat & seafood",
+"aka": [
+"minced beef",
+"beef mince"
+],
+"pack": {
+"label": "1 lb pack",
+"size": 16,
+"unit": "oz"
+},
+"shelf_days": 2,
+"type": "meat"
+},
+"ground cardamom": {
+"aisle": "Spices & blends",
+"aka": [
+"cardamom"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"ground chicken": {
+"aisle": "Meat & seafood",
+"shelf_days": 2,
+"type": "meat"
+},
+"ground cinnamon": {
+"aisle": "Spices & blends",
+"aka": [
+"cinnamon"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"ground cloves": {
+"aisle": "Spices & blends",
+"aka": [
+"cloves"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"ground ginger": {
+"aisle": "Spices & blends",
+"shelf_days": 730,
+"type": "spice"
+},
+"ground lamb": {
+"aisle": "Meat & seafood",
+"aka": [
+"minced lamb"
+],
+"pack": {
+"label": "1 lb pack",
+"size": 16,
+"unit": "oz"
+},
+"shelf_days": 2,
+"type": "meat"
+},
+"ground nutmeg": {
+"aisle": "Spices & blends",
+"aka": [
+"nutmeg"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"ground pork": {
+"aisle": "Meat & seafood",
+"aka": [
+"minced pork",
+"pork mince"
+],
+"pack": {
+"label": "1 lb pack",
+"size": 16,
+"unit": "oz"
+},
+"shelf_days": 2,
+"type": "meat"
+},
+"ground turkey": {
+"aisle": "Meat & seafood",
+"pack": {
+"label": "1 lb pack",
+"size": 16,
+"unit": "oz"
+},
+"shelf_days": 2,
+"type": "meat"
+},
+"ground turmeric": {
+"aisle": "Spices & blends",
+"aka": [
+"turmeric"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"gruyere cheese": {
+"aisle": "Dairy & eggs",
+"aka": [
+"gruyère",
+"gruyere"
+],
+"shelf_days": 30,
+"type": "cheese"
+},
+"habanero peppers": {
+"aisle": "Produce",
+"aka": [
+"habanero"
+],
+"shelf_days": 7,
+"type": "vegetable"
+},
+"half and half": {
+"aisle": "Dairy & eggs",
+"aka": [
+"half-and-half"
+],
+"shelf_days": 10,
+"type": "dairy"
+},
+"halibut fillets": {
+"aisle": "Meat & seafood",
+"aka": [
+"halibut"
+],
+"shelf_days": 2,
+"type": "seafood"
+},
+"halloumi": {
+"aisle": "Dairy & eggs",
+"shelf_days": 21,
+"type": "cheese"
+},
+"ham": {
+"aisle": "Meat & seafood",
+"aka": [
+"deli ham"
+],
+"shelf_days": 5,
+"type": "meat"
+},
+"harissa paste": {
+"aisle": "Sauces & condiments",
+"aka": [
+"harissa"
+],
+"pack": {
+"label": "2.8 oz tube",
+"size": 6,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"heavy cream": {
+"aisle": "Dairy & eggs",
+"aka": [
+"cream",
+"heavy whipping cream",
+"whipping cream"
+],
+"shelf_days": 10,
+"type": "dairy"
+},
+"herbes de provence": {
+"aisle": "Spices & blends",
+"shelf_days": 730,
+"type": "spice"
+},
+"hoisin sauce": {
+"aisle": "Sauces & condiments",
+"aka": [
+"hoisin"
+],
+"pack": {
+"label": "8.5 oz jar",
+"size": 14,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"honey": {
+"aisle": "Sauces & condiments",
+"pack": {
+"label": "12 oz bottle",
+"size": 48,
+"unit": "tsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"hot italian pork sausage": {
+"aisle": "Meat & seafood",
+"aka": [
+"hot italian sausage"
+],
+"pack": {
+"label": "1 lb pack",
+"size": 16,
+"unit": "oz"
+},
+"shelf_days": 5,
+"type": "meat"
+},
+"hot sauce": {
+"aisle": "Sauces & condiments",
+"aka": [
+"louisiana hot sauce"
+],
+"pack": {
+"label": "5 oz bottle",
+"size": 10,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"italian sausage": {
+"aisle": "Meat & seafood",
+"aka": [
+"sweet italian sausage"
+],
+"shelf_days": 5,
+"type": "meat"
+},
+"italian seasoning": {
+"aisle": "Spices & blends",
+"aka": [
+"italian herbs"
+],
+"pack": {
+"label": "0.75 oz jar",
+"size": 7,
+"unit": "Tbsp"
+},
+"shelf_days": 730,
+"type": "spice"
+},
+"jalapeno peppers": {
+"aisle": "Produce",
+"aka": [
+"jalapeno",
+"jalapeño",
+"jalapeños"
+],
+"pack": {
+"label": "about 4 peppers",
+"size": 4,
+"unit": ""
+},
+"shelf_days": 7,
+"type": "vegetable"
+},
+"kalamata olives": {
+"aisle": "Canned & jarred",
+"aka": [
+"black olives",
+"olives"
+],
+"shelf_days": 730,
+"type": "canned"
+},
+"kale": {
+"aisle": "Produce",
+"aka": [
+"lacinato kale",
+"curly kale",
+"tuscan kale"
+],
+"shelf_days": 5,
+"type": "vegetable"
+},
+"ketchup": {
+"aisle": "Sauces & condiments",
+"pack": {
+"label": "20 oz bottle",
+"size": 32,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"kidney beans": {
+"aisle": "Canned & jarred",
+"aka": [
+"red kidney beans"
+],
+"shelf_days": 730,
+"type": "canned"
+},
+"kosher salt": {
+"aisle": "Spices & blends",
+"aka": [
+"salt",
+"sea salt",
+"table salt"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"labneh": {
+"aisle": "Dairy & eggs",
+"pack": {
+"label": "8 oz tub",
+"size": 1,
+"unit": "cup"
+},
+"shelf_days": 10,
+"type": "dairy"
+},
+"lamb chops": {
+"aisle": "Meat & seafood",
+"shelf_days": 3,
+"type": "meat"
+},
+"lasagna noodles": {
+"aisle": "Pasta, rice & grains",
+"shelf_days": 365,
+"type": "pasta"
+},
+"leeks": {
+"aisle": "Produce",
+"aka": [
+"leek"
+],
+"shelf_days": 10,
+"type": "vegetable"
+},
+"lemongrass": {
+"aisle": "Produce",
+"shelf_days": 10,
+"type": "herb"
+},
+"lemons": {
+"aisle": "Produce",
+"aka": [
+"lemon",
+"lemon juice",
+"lemon zest"
+],
+"pack": {
+"label": "1 each",
+"size": 1,
+"unit": ""
+},
+"shelf_days": 21,
+"type": "fruit"
+},
+"lentils": {
+"aisle": "Canned & jarred",
+"aka": [
+"green lentils",
+"brown lentils",
+"red lentils"
+],
+"shelf_days": 730,
+"type": "canned"
+},
+"light brown sugar": {
+"aisle": "Baking",
+"aka": [
+"brown sugar",
+"dark brown sugar"
+],
+"pack": {
+"label": "1 lb box",
+"size": 36,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "baking"
+},
+"limes": {
+"aisle": "Produce",
+"aka": [
+"lime",
+"lime juice",
+"lime zest"
+],
+"pack": {
+"label": "1 each",
+"size": 1,
+"unit": ""
+},
+"shelf_days": 21,
+"type": "fruit"
+},
+"linguine": {
+"aisle": "Pasta, rice & grains",
+"shelf_days": 365,
+"type": "pasta"
+},
+"lo mein noodles": {
+"aisle": "Pasta, rice & grains",
+"pack": {
+"label": "1 lb pack",
+"size": 1,
+"unit": "lb"
+},
+"shelf_days": 14,
+"type": "pasta"
+},
+"long grain white rice": {
+"aisle": "Pasta, rice & grains",
+"aka": [
+"white rice",
+"rice",
+"jasmine rice",
+"basmati rice"
+],
+"pack": {
+"label": "2 lb bag",
+"size": 4.5,
+"unit": "cup"
+},
+"shelf_days": 365,
+"type": "grain"
+},
+"mafalda pasta": {
+"aisle": "Pasta, rice & grains",
+"aka": [
+"mafaldine"
+],
+"pack": {
+"label": "16 oz box",
+"size": 16,
+"unit": "oz"
+},
+"shelf_days": 365,
+"type": "pasta"
+},
+"mangoes": {
+"aisle": "Produce",
+"aka": [
+"mango"
+],
+"shelf_days": 5,
+"type": "fruit"
+},
+"maple syrup": {
+"aisle": "Sauces & condiments",
+"aka": [
+"pure maple syrup"
+],
+"pack": {
+"label": "8.5 oz bottle",
+"size": 12,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"mascarpone": {
+"aisle": "Dairy & eggs",
+"pack": {
+"label": "8 oz tub",
+"size": 16,
+"unit": "Tbsp"
+},
+"shelf_days": 7,
+"type": "dairy"
+},
+"mayonnaise": {
+"aisle": "Sauces & condiments",
+"aka": [
+"mayo"
+],
+"pack": {
+"label": "15 oz jar",
+"size": 30,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"medjool dates": {
+"aisle": "Produce",
+"aka": [
+"dates"
+],
+"pack": {
+"label": "8 oz box",
+"size": 8,
+"unit": "oz"
+},
+"shelf_days": 60,
+"type": "fruit"
+},
+"milk": {
+"aisle": "Dairy & eggs",
+"aka": [
+"whole milk",
+"2% milk"
+],
+"shelf_days": 7,
+"type": "dairy"
+},
+"mini sweet peppers": {
+"aisle": "Produce",
+"aka": [
+"baby bell peppers"
+],
+"shelf_days": 7,
+"type": "vegetable"
+},
+"mint": {
+"aisle": "Produce",
+"aka": [
+"fresh mint",
+"mint leaves"
+],
+"pack": {
+"label": "1 bunch",
+"size": 1,
+"unit": "bunch"
+},
+"shelf_days": 5,
+"type": "herb"
+},
+"mirin": {
+"aisle": "Sauces & condiments",
+"pack": {
+"label": "10 oz bottle",
+"size": 20,
+"unit": "Tbsp"
+},
+"shelf_days": 730,
+"type": "vinegar"
+},
+"miso": {
+"aisle": "Sauces & condiments",
+"aka": [
+"white miso paste",
+"white miso",
+"miso paste"
+],
+"shelf_days": 365,
+"type": "condiment"
+},
+"monterey jack cheese": {
+"aisle": "Dairy & eggs",
+"aka": [
+"monterey jack",
+"jack cheese"
+],
+"pack": {
+"label": "8 oz block",
+"size": 8,
+"unit": "oz"
+},
+"shelf_days": 30,
+"type": "cheese"
+},
+"mozzarella cheese": {
+"aisle": "Dairy & eggs",
+"aka": [
+"mozzarella",
+"shredded mozzarella"
+],
+"shelf_days": 30,
+"type": "cheese"
+},
+"mushrooms": {
+"aisle": "Produce",
+"aka": [
+"cremini mushrooms",
+"baby bella mushrooms",
+"white mushrooms"
+],
+"pack": {
+"label": "8 oz pack",
+"size": 8,
+"unit": "oz"
+},
+"shelf_days": 5,
+"type": "vegetable"
+},
+"mussels": {
+"aisle": "Meat & seafood",
+"shelf_days": 1,
+"type": "seafood"
+},
+"mustard seeds": {
+"aisle": "Spices & blends",
+"aka": [
+"yellow mustard seeds"
+],
+"pack": {
+"label": "2 oz jar",
+"size": 17,
+"unit": "tsp"
+},
+"shelf_days": 730,
+"type": "spice"
+},
+"naan": {
+"aisle": "Bakery & tortillas",
+"aka": [
+"naan bread"
+],
+"shelf_days": 7,
+"type": "bread"
+},
+"napa cabbage": {
+"aisle": "Produce",
+"aka": [
+"chinese cabbage"
+],
+"shelf_days": 10,
+"type": "vegetable"
+},
+"navel oranges": {
+"aisle": "Produce",
+"aka": [
+"orange",
+"oranges"
+],
+"pack": {
+"label": "1 each",
+"size": 1,
+"unit": ""
+},
+"shelf_days": 21,
+"type": "fruit"
+},
+"okra": {
+"aisle": "Produce",
+"shelf_days": 4,
+"type": "vegetable"
+},
+"old bay seasoning": {
+"aisle": "Spices & blends",
+"aka": [
+"old bay"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"olive oil": {
+"aisle": "Sauces & condiments",
+"aka": [
+"extra virgin olive oil",
+"evoo"
+],
+"shelf_days": 365,
+"type": "oil"
+},
+"onion powder": {
+"aisle": "Spices & blends",
+"shelf_days": 730,
+"type": "spice"
+},
+"orecchiette": {
+"aisle": "Pasta, rice & grains",
+"shelf_days": 365,
+"type": "pasta"
+},
+"oregano": {
+"aisle": "Produce",
+"aka": [
+"fresh oregano"
+],
+"shelf_days": 7,
+"type": "herb"
+},
+"orzo": {
+"aisle": "Pasta, rice & grains",
+"pack": {
+"label": "16 oz box",
+"size": 16,
+"unit": "oz"
+},
+"shelf_days": 365,
+"type": "pasta"
+},
+"oyster sauce": {
+"aisle": "Sauces & condiments",
+"shelf_days": 365,
+"type": "condiment"
+},
+"pancetta": {
+"aisle": "Meat & seafood",
+"shelf_days": 7,
+"type": "meat"
+},
+"panko breadcrumbs": {
+"aisle": "Baking",
+"aka": [
+"panko",
+"panko bread crumbs"
+],
+"pack": {
+"label": "8 oz box",
+"size": 4,
+"unit": "cup"
+},
+"shelf_days": 365,
+"type": "baking"
+},
+"paprika": {
+"aisle": "Spices & blends",
+"aka": [
+"sweet paprika"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"parmesan cheese": {
+"aisle": "Dairy & eggs",
+"aka": [
+"parmesan",
+"parmigiano reggiano",
+"grated parmesan",
+"shredded parmesan"
+],
+"pack": {
+"label": "5 oz grated wedge/tub",
+"size": 1.25,
+"unit": "cup"
+},
+"shelf_days": 30,
+"type": "cheese"
+},
+"parsley": {
+"aisle": "Produce",
+"aka": [
+"flat-leaf parsley",
+"italian parsley",
+"fresh parsley"
+],
+"shelf_days": 5,
+"type": "herb"
+},
+"parsnips": {
+"aisle": "Produce",
+"aka": [
+"parsnip"
+],
+"shelf_days": 21,
+"type": "vegetable"
+},
+"peaches": {
+"aisle": "Produce",
+"aka": [
+"peach"
+],
+"shelf_days": 5,
+"type": "fruit"
+},
+"peanut butter": {
+"aisle": "Sauces & condiments",
+"aka": [
+"creamy peanut butter"
+],
+"pack": {
+"label": "16 oz jar",
+"size": 28,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"pearl couscous": {
+"aisle": "Pasta, rice & grains",
+"aka": [
+"israeli couscous"
+],
+"pack": {
+"label": "8.8 oz box",
+"size": 1.25,
+"unit": "cup"
+},
+"shelf_days": 365,
+"type": "grain"
+},
+"pearled barley": {
+"aisle": "Pasta, rice & grains",
+"aka": [
+"barley"
+],
+"pack": {
+"label": "1 lb bag",
+"size": 3.5,
+"unit": "cup"
+},
+"shelf_days": 365,
+"type": "grain"
+},
+"pears": {
+"aisle": "Produce",
+"aka": [
+"pear"
+],
+"shelf_days": 7,
+"type": "fruit"
+},
+"peas": {
+"aisle": "Produce",
+"aka": [
+"green peas",
+"english peas"
+],
+"shelf_days": 3,
+"type": "vegetable"
+},
+"pecans": {
+"aisle": "Nuts & dried fruit",
+"aka": [
+"pecan pieces"
+],
+"shelf_days": 180,
+"type": "nut"
+},
+"penne": {
+"aisle": "Pasta, rice & grains",
+"aka": [
+"penne rigate"
+],
+"shelf_days": 365,
+"type": "pasta"
+},
+"pepitas": {
+"aisle": "Nuts & dried fruit",
+"aka": [
+"pumpkin seeds"
+],
+"pack": {
+"label": "5 oz bag",
+"size": 16,
+"unit": "Tbsp"
+},
+"shelf_days": 180,
+"type": "nut"
+},
+"pepper jack cheese": {
+"aisle": "Dairy & eggs",
+"aka": [
+"pepper jack"
+],
+"shelf_days": 30,
+"type": "cheese"
+},
+"persian cucumbers": {
+"aisle": "Produce",
+"aka": [
+"mini cucumbers"
+],
+"pack": {
+"label": "1 lb bag (about 6)",
+"size": 6,
+"unit": ""
+},
+"shelf_days": 7,
+"type": "vegetable"
+},
+"pickle chips": {
+"aisle": "Canned & jarred",
+"aka": [
+"pickles",
+"dill pickles"
+],
+"pack": {
+"label": "16 oz jar",
+"size": 16,
+"unit": "oz"
+},
+"shelf_days": 730,
+"type": "canned"
+},
+"pickled jalapenos": {
+"aisle": "Canned & jarred",
+"aka": [
+"pickled jalapeños"
+],
+"pack": {
+"label": "12 oz jar",
+"size": 12,
+"unit": "oz"
+},
+"shelf_days": 730,
+"type": "canned"
+},
+"pine nuts": {
+"aisle": "Nuts & dried fruit",
+"shelf_days": 180,
+"type": "nut"
+},
+"pineapple": {
+"aisle": "Produce",
+"shelf_days": 5,
+"type": "fruit"
+},
+"pinto beans": {
+"aisle": "Canned & jarred",
+"pack": {
+"label": "15 oz can",
+"size": 1,
+"unit": "can"
+},
+"shelf_days": 730,
+"type": "canned"
+},
+"pistachios": {
+"aisle": "Nuts & dried fruit",
+"aka": [
+"shelled pistachios"
+],
+"shelf_days": 180,
+"type": "nut"
+},
+"poblano peppers": {
+"aisle": "Produce",
+"aka": [
+"poblano",
+"poblano pepper"
+],
+"pack": {
+"label": "1 each",
+"size": 1,
+"unit": ""
+},
+"shelf_days": 7,
+"type": "vegetable"
+},
+"pocketless pitas": {
+"aisle": "Bakery & tortillas",
+"aka": [
+"pita",
+"pitas",
+"pita bread"
+],
+"pack": {
+"label": "6 pack",
+"size": 6,
+"unit": ""
+},
+"shelf_days": 7,
+"type": "bread"
+},
+"polenta": {
+"aisle": "Pasta, rice & grains",
+"aka": [
+"cornmeal"
+],
+"shelf_days": 365,
+"type": "grain"
+},
+"pomegranate": {
+"aisle": "Produce",
+"aka": [
+"pomegranate seeds"
+],
+"shelf_days": 14,
+"type": "fruit"
+},
+"ponzu sauce": {
+"aisle": "Sauces & condiments",
+"aka": [
+"ponzu"
+],
+"pack": {
+"label": "10 oz bottle",
+"size": 20,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"pork chops": {
+"aisle": "Meat & seafood",
+"aka": [
+"pork chop"
+],
+"pack": {
+"label": "2 chops",
+"size": 2,
+"unit": ""
+},
+"shelf_days": 3,
+"type": "meat"
+},
+"pork chorizo": {
+"aisle": "Meat & seafood",
+"aka": [
+"chorizo"
+],
+"pack": {
+"label": "12 oz pack",
+"size": 12,
+"unit": "oz"
+},
+"shelf_days": 5,
+"type": "meat"
+},
+"pork roast": {
+"aisle": "Meat & seafood",
+"pack": {
+"label": "1 roast",
+"size": 1,
+"unit": ""
+},
+"shelf_days": 3,
+"type": "meat"
+},
+"pork shoulder": {
+"aisle": "Meat & seafood",
+"aka": [
+"pork butt"
+],
+"shelf_days": 3,
+"type": "meat"
+},
+"pork tenderloin": {
+"aisle": "Meat & seafood",
+"shelf_days": 3,
+"type": "meat"
+},
+"portobello mushrooms": {
+"aisle": "Produce",
+"aka": [
+"portobellos"
+],
+"shelf_days": 5,
+"type": "vegetable"
+},
+"potatoes": {
+"aisle": "Produce",
+"aka": [
+"potato",
+"yukon gold potatoes",
+"gold potatoes"
+],
+"pack": {
+"label": "5 lb bag",
+"size": 5,
+"unit": "lb"
+},
+"shelf_days": 30,
+"type": "vegetable"
+},
+"powdered sugar": {
+"aisle": "Baking",
+"aka": [
+"confectioners sugar",
+"icing sugar"
+],
+"shelf_days": 365,
+"type": "baking"
+},
+"prosciutto": {
+"aisle": "Meat & seafood",
+"pack": {
+"label": "3 oz pack",
+"size": 3,
+"unit": "oz"
+},
+"shelf_days": 7,
+"type": "meat"
+},
+"provolone cheese": {
+"aisle": "Dairy & eggs",
+"aka": [
+"provolone"
+],
+"shelf_days": 30,
+"type": "cheese"
+},
+"queso fresco": {
+"aisle": "Dairy & eggs",
+"shelf_days": 10,
+"type": "cheese"
+},
+"quinoa": {
+"aisle": "Pasta, rice & grains",
+"pack": {
+"label": "12 oz bag",
+"size": 2,
+"unit": "cup"
+},
+"shelf_days": 365,
+"type": "grain"
+},
+"radishes": {
+"aisle": "Produce",
+"aka": [
+"radish"
+],
+"pack": {
+"label": "1 bunch (about 8 oz)",
+"size": 8,
+"unit": "oz"
+},
+"shelf_days": 10,
+"type": "vegetable"
+},
+"ramen noodles": {
+"aisle": "Pasta, rice & grains",
+"aka": [
+"instant ramen"
+],
+"pack": {
+"label": "12 oz fresh pack",
+"size": 0.75,
+"unit": "lb"
+},
+"shelf_days": 365,
+"type": "pasta"
+},
+"ranch dressing": {
+"aisle": "Sauces & condiments",
+"aka": [
+"ranch"
+],
+"pack": {
+"label": "16 oz bottle",
+"size": 32,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"raspberries": {
+"aisle": "Produce",
+"shelf_days": 3,
+"type": "fruit"
+},
+"red cabbage": {
+"aisle": "Produce",
+"aka": [
+"purple cabbage"
+],
+"shelf_days": 21,
+"type": "vegetable"
+},
+"red curry paste": {
+"aisle": "Sauces & condiments",
+"shelf_days": 365,
+"type": "condiment"
+},
+"red onions": {
+"aisle": "Produce",
+"aka": [
+"red onion"
+],
+"pack": {
+"label": "1 each",
+"size": 1,
+"unit": ""
+},
+"shelf_days": 30,
+"type": "vegetable"
+},
+"red potatoes": {
+"aisle": "Produce",
+"aka": [
+"baby red potatoes"
+],
+"shelf_days": 30,
+"type": "vegetable"
+},
+"red wine vinegar": {
+"aisle": "Sauces & condiments",
+"pack": {
+"label": "12 oz bottle",
+"size": 24,
+"unit": "Tbsp"
+},
+"shelf_days": 730,
+"type": "vinegar"
+},
+"ribeye steak": {
+"aisle": "Meat & seafood",
+"aka": [
+"ribeye"
+],
+"shelf_days": 2,
+"type": "meat"
+},
+"rice flour": {
+"aisle": "Baking",
+"pack": {
+"label": "16 oz bag",
+"size": 3,
+"unit": "cup"
+},
+"shelf_days": 365,
+"type": "baking"
+},
+"rice noodles": {
+"aisle": "Pasta, rice & grains",
+"aka": [
+"rice vermicelli",
+"pad thai noodles"
+],
+"shelf_days": 365,
+"type": "pasta"
+},
+"rice vinegar": {
+"aisle": "Sauces & condiments",
+"aka": [
+"rice wine vinegar",
+"seasoned rice vinegar"
+],
+"pack": {
+"label": "12 oz bottle",
+"size": 24,
+"unit": "Tbsp"
+},
+"shelf_days": 730,
+"type": "vinegar"
+},
+"ricotta": {
+"aisle": "Dairy & eggs",
+"aka": [
+"ricotta cheese"
+],
+"shelf_days": 7,
+"type": "dairy"
+},
+"rigatoni": {
+"aisle": "Pasta, rice & grains",
+"shelf_days": 365,
+"type": "pasta"
+},
+"roasted peanuts": {
+"aisle": "Nuts & dried fruit",
+"aka": [
+"peanuts"
+],
+"pack": {
+"label": "8 oz jar",
+"size": 24,
+"unit": "Tbsp"
+},
+"shelf_days": 180,
+"type": "nut"
+},
+"roasted red peppers": {
+"aisle": "Canned & jarred",
+"aka": [
+"roasted red pepper"
+],
+"pack": {
+"label": "12 oz jar",
+"size": 12,
+"unit": "oz"
+},
+"shelf_days": 365,
+"type": "canned"
+},
+"roasted sunflower seeds": {
+"aisle": "Nuts & dried fruit",
+"aka": [
+"sunflower seeds"
+],
+"pack": {
+"label": "5.25 oz bag",
+"size": 16,
+"unit": "Tbsp"
+},
+"shelf_days": 180,
+"type": "nut"
+},
+"rolled oats": {
+"aisle": "Pasta, rice & grains",
+"aka": [
+"oats",
+"old fashioned oats"
+],
+"shelf_days": 365,
+"type": "grain"
+},
+"romaine lettuce": {
+"aisle": "Produce",
+"aka": [
+"romaine",
+"romaine hearts"
+],
+"shelf_days": 7,
+"type": "vegetable"
+},
+"romanesco cauliflower": {
+"aisle": "Produce",
+"aka": [
+"romanesco"
+],
+"pack": {
+"label": "1 head",
+"size": 1,
+"unit": "head"
+},
+"shelf_days": 7,
+"type": "vegetable"
+},
+"romano cheese": {
+"aisle": "Dairy & eggs",
+"aka": [
+"pecorino romano",
+"pecorino"
+],
+"pack": {
+"label": "5 oz grated tub",
+"size": 1.25,
+"unit": "cup"
+},
+"shelf_days": 30,
+"type": "cheese"
+},
+"rosemary": {
+"aisle": "Produce",
+"aka": [
+"fresh rosemary"
+],
+"shelf_days": 10,
+"type": "herb"
+},
+"russet potatoes": {
+"aisle": "Produce",
+"aka": [
+"russet potato",
+"baking potatoes"
+],
+"shelf_days": 30,
+"type": "vegetable"
+},
+"sage": {
+"aisle": "Produce",
+"aka": [
+"fresh sage"
+],
+"shelf_days": 7,
+"type": "herb"
+},
+"salmon fillets": {
+"aisle": "Meat & seafood",
+"aka": [
+"salmon",
+"salmon fillet"
+],
+"pack": {
+"label": "2 fillets (about 12 oz)",
+"size": 2,
+"unit": "fillet"
+},
+"shelf_days": 2,
+"type": "seafood"
+},
+"salsa": {
+"aisle": "Sauces & condiments",
+"aka": [
+"jarred salsa"
+],
+"shelf_days": 30,
+"type": "condiment"
+},
+"sambal oelek": {
+"aisle": "Sauces & condiments",
+"aka": [
+"sambal"
+],
+"pack": {
+"label": "8 oz jar",
+"size": 16,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"sandwich bread": {
+"aisle": "Bakery & tortillas",
+"aka": [
+"bread",
+"sliced bread"
+],
+"shelf_days": 7,
+"type": "bread"
+},
+"scallions": {
+"aisle": "Produce",
+"aka": [
+"green onions",
+"spring onions",
+"scallion",
+"green onion"
+],
+"pack": {
+"label": "1 bunch (about 6)",
+"size": 6,
+"unit": ""
+},
+"shelf_days": 7,
+"type": "vegetable"
+},
+"scallops": {
+"aisle": "Meat & seafood",
+"aka": [
+"sea scallops"
+],
+"shelf_days": 2,
+"type": "seafood"
+},
+"serrano peppers": {
+"aisle": "Produce",
+"aka": [
+"serrano",
+"serrano chile"
+],
+"shelf_days": 7,
+"type": "vegetable"
+},
+"sesame oil": {
+"aisle": "Sauces & condiments",
+"aka": [
+"toasted sesame oil"
+],
+"pack": {
+"label": "5 oz bottle",
+"size": 10,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "oil"
+},
+"sesame seeds": {
+"aisle": "Spices & blends",
+"aka": [
+"toasted sesame seeds"
+],
+"pack": {
+"label": "2.5 oz jar",
+"size": 24,
+"unit": "tsp"
+},
+"shelf_days": 730,
+"type": "spice"
+},
+"shallots": {
+"aisle": "Produce",
+"aka": [
+"shallot"
+],
+"pack": {
+"label": "3 count pack",
+"size": 3,
+"unit": ""
+},
+"shelf_days": 30,
+"type": "vegetable"
+},
+"sherry vinegar": {
+"aisle": "Sauces & condiments",
+"pack": {
+"label": "8.5 oz bottle",
+"size": 16,
+"unit": "Tbsp"
+},
+"shelf_days": 730,
+"type": "vinegar"
+},
+"shiitake mushrooms": {
+"aisle": "Produce",
+"aka": [
+"shiitakes"
+],
+"shelf_days": 5,
+"type": "vegetable"
+},
+"shishito peppers": {
+"aisle": "Produce",
+"aka": [
+"shishitos"
+],
+"pack": {
+"label": "6 oz bag",
+"size": 6,
+"unit": "oz"
+},
+"shelf_days": 5,
+"type": "vegetable"
+},
+"shredded cabbage and carrots": {
+"aisle": "Produce",
+"aka": [
+"coleslaw mix"
+],
+"pack": {
+"label": "14 oz bag",
+"size": 14,
+"unit": "oz"
+},
+"shelf_days": 5,
+"type": "vegetable"
+},
+"shrimp": {
+"aisle": "Meat & seafood",
+"aka": [
+"prawns",
+"large shrimp",
+"peeled shrimp"
+],
+"pack": {
+"label": "1 lb frozen bag",
+"size": 16,
+"unit": "oz"
+},
+"shelf_days": 2,
+"type": "seafood"
+},
+"sichuan peppercorns": {
+"aisle": "Spices & blends",
+"aka": [
+"szechuan peppercorns"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"sirloin steak": {
+"aisle": "Meat & seafood",
+"aka": [
+"top sirloin"
+],
+"shelf_days": 2,
+"type": "meat"
+},
+"skirt steak": {
+"aisle": "Meat & seafood",
+"shelf_days": 2,
+"type": "meat"
+},
+"sliced almonds": {
+"aisle": "Nuts & dried fruit",
+"aka": [
+"almonds",
+"slivered almonds"
+],
+"pack": {
+"label": "6 oz bag",
+"size": 26,
+"unit": "Tbsp"
+},
+"shelf_days": 180,
+"type": "nut"
+},
+"smoked gouda": {
+"aisle": "Dairy & eggs",
+"aka": [
+"gouda"
+],
+"pack": {
+"label": "8 oz wedge",
+"size": 8,
+"unit": "oz"
+},
+"shelf_days": 30,
+"type": "cheese"
+},
+"smoked paprika": {
+"aisle": "Spices & blends",
+"aka": [
+"pimenton",
+"pimentón"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"snow peas": {
+"aisle": "Produce",
+"pack": {
+"label": "8 oz bag",
+"size": 8,
+"unit": "oz"
+},
+"shelf_days": 5,
+"type": "vegetable"
+},
+"soba noodles": {
+"aisle": "Pasta, rice & grains",
+"aka": [
+"soba"
+],
+"shelf_days": 365,
+"type": "pasta"
+},
+"sour cream": {
+"aisle": "Dairy & eggs",
+"pack": {
+"label": "16 oz tub",
+"size": 2,
+"unit": "cup"
+},
+"shelf_days": 14,
+"type": "dairy"
+},
+"sourdough bread": {
+"aisle": "Bakery & tortillas",
+"aka": [
+"sourdough"
+],
+"shelf_days": 5,
+"type": "bread"
+},
+"soy sauce": {
+"aisle": "Sauces & condiments",
+"aka": [
+"shoyu"
+],
+"pack": {
+"label": "15 oz bottle",
+"size": 30,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"spaghetti": {
+"aisle": "Pasta, rice & grains",
+"shelf_days": 365,
+"type": "pasta"
+},
+"spaghetti squash": {
+"aisle": "Produce",
+"shelf_days": 30,
+"type": "vegetable"
+},
+"spring mix": {
+"aisle": "Produce",
+"aka": [
+"mixed greens",
+"salad greens"
+],
+"shelf_days": 5,
+"type": "vegetable"
+},
+"sriracha": {
+"aisle": "Sauces & condiments",
+"shelf_days": 365,
+"type": "condiment"
+},
+"steak": {
+"aisle": "Meat & seafood",
+"aka": [
+"beef steak"
+],
+"shelf_days": 2,
+"type": "meat"
+},
+"strawberries": {
+"aisle": "Produce",
+"shelf_days": 4,
+"type": "fruit"
+},
+"strip steak": {
+"aisle": "Meat & seafood",
+"aka": [
+"new york strip"
+],
+"shelf_days": 2,
+"type": "meat"
+},
+"sugar": {
+"aisle": "Baking",
+"aka": [
+"granulated sugar",
+"white sugar"
+],
+"pack": {
+"label": "4 lb bag",
+"size": 144,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "baking"
+},
+"sugar snap peas": {
+"aisle": "Produce",
+"aka": [
+"snap peas"
+],
+"pack": {
+"label": "8 oz bag",
+"size": 8,
+"unit": "oz"
+},
+"shelf_days": 5,
+"type": "vegetable"
+},
+"sumac": {
+"aisle": "Spices & blends",
+"shelf_days": 730,
+"type": "spice"
+},
+"sun-dried tomatoes": {
+"aisle": "Canned & jarred",
+"aka": [
+"sundried tomatoes"
+],
+"shelf_days": 730,
+"type": "canned"
+},
+"sushi rice": {
+"aisle": "Pasta, rice & grains",
+"aka": [
+"short grain rice"
+],
+"pack": {
+"label": "2 lb bag",
+"size": 4.5,
+"unit": "cup"
+},
+"shelf_days": 365,
+"type": "grain"
+},
+"sweet chili sauce": {
+"aisle": "Sauces & condiments",
+"aka": [
+"thai sweet chili sauce"
+],
+"pack": {
+"label": "12 oz bottle",
+"size": 20,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"sweet onions": {
+"aisle": "Produce",
+"aka": [
+"vidalia onion"
+],
+"shelf_days": 30,
+"type": "vegetable"
+},
+"sweet potatoes": {
+"aisle": "Produce",
+"aka": [
+"sweet potato",
+"yams"
+],
+"pack": {
+"label": "1 each (about 1 lb)",
+"size": 1,
+"unit": "lb"
+},
+"shelf_days": 30,
+"type": "vegetable"
+},
+"swiss cheese": {
+"aisle": "Dairy & eggs",
+"aka": [
+"swiss"
+],
+"shelf_days": 30,
+"type": "cheese"
+},
+"taco seasoning": {
+"aisle": "Spices & blends",
+"shelf_days": 730,
+"type": "spice"
+},
+"tahini": {
+"aisle": "Sauces & condiments",
+"aka": [
+"sesame paste"
+],
+"pack": {
+"label": "16 oz jar",
+"size": 30,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"tamari": {
+"aisle": "Sauces & condiments",
+"shelf_days": 365,
+"type": "condiment"
+},
+"tarragon": {
+"aisle": "Produce",
+"aka": [
+"fresh tarragon"
+],
+"shelf_days": 5,
+"type": "herb"
+},
+"tempeh": {
+"aisle": "Produce",
+"shelf_days": 14,
+"type": "protein"
+},
+"teriyaki sauce": {
+"aisle": "Sauces & condiments",
+"aka": [
+"teriyaki"
+],
+"shelf_days": 365,
+"type": "condiment"
+},
+"thinly sliced beef": {
+"aisle": "Meat & seafood",
+"aka": [
+"shaved beef"
+],
+"pack": {
+"label": "1 lb pack",
+"size": 16,
+"unit": "oz"
+},
+"shelf_days": 2,
+"type": "meat"
+},
+"thyme": {
+"aisle": "Produce",
+"aka": [
+"fresh thyme"
+],
+"pack": {
+"label": "1 bunch",
+"size": 1,
+"unit": "bunch"
+},
+"shelf_days": 10,
+"type": "herb"
+},
+"tilapia fillets": {
+"aisle": "Meat & seafood",
+"aka": [
+"tilapia"
+],
+"pack": {
+"label": "1 lb (about 4 fillets)",
+"size": 4,
+"unit": "fillet"
+},
+"shelf_days": 2,
+"type": "seafood"
+},
+"tomatillos": {
+"aisle": "Produce",
+"aka": [
+"tomatillo"
+],
+"shelf_days": 14,
+"type": "vegetable"
+},
+"tomato paste": {
+"aisle": "Canned & jarred",
+"pack": {
+"label": "6 oz can",
+"size": 11,
+"unit": "Tbsp"
+},
+"shelf_days": 180,
+"type": "canned"
+},
+"tomato sauce": {
+"aisle": "Canned & jarred",
+"pack": {
+"label": "8 oz can",
+"size": 1,
+"unit": "can"
+},
+"shelf_days": 730,
+"type": "canned"
+},
+"tomatoes": {
+"aisle": "Produce",
+"aka": [
+"tomato",
+"roma tomatoes",
+"vine tomatoes"
+],
+"pack": {
+"label": "about 4 tomatoes",
+"size": 4,
+"unit": ""
+},
+"shelf_days": 7,
+"type": "vegetable"
+},
+"tuna steaks": {
+"aisle": "Meat & seafood",
+"aka": [
+"ahi tuna"
+],
+"shelf_days": 2,
+"type": "seafood"
+},
+"turkey breast": {
+"aisle": "Meat & seafood",
+"shelf_days": 3,
+"type": "meat"
+},
+"turnips": {
+"aisle": "Produce",
+"aka": [
+"turnip"
+],
+"shelf_days": 21,
+"type": "vegetable"
+},
+"udon noodles": {
+"aisle": "Pasta, rice & grains",
+"aka": [
+"udon"
+],
+"pack": {
+"label": "1 lb pack",
+"size": 1,
+"unit": "lb"
+},
+"shelf_days": 365,
+"type": "pasta"
+},
+"vanilla extract": {
+"aisle": "Spices & blends",
+"aka": [
+"vanilla"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"vegetable broth": {
+"aisle": "Canned & jarred",
+"aka": [
+"vegetable stock"
+],
+"shelf_days": 365,
+"type": "canned"
+},
+"vegetable oil": {
+"aisle": "Sauces & condiments",
+"aka": [
+"canola oil",
+"neutral oil",
+"cooking oil"
+],
+"shelf_days": 365,
+"type": "oil"
+},
+"walnuts": {
+"aisle": "Nuts & dried fruit",
+"aka": [
+"walnut pieces"
+],
+"shelf_days": 180,
+"type": "nut"
+},
+"white cheddar cheese": {
+"aisle": "Dairy & eggs",
+"aka": [
+"white cheddar"
+],
+"pack": {
+"label": "8 oz block",
+"size": 8,
+"unit": "oz"
+},
+"shelf_days": 30,
+"type": "cheese"
+},
+"white fish fillets": {
+"aisle": "Meat & seafood",
+"aka": [
+"white fish",
+"flaky white fish"
+],
+"shelf_days": 2,
+"type": "seafood"
+},
+"white onions": {
+"aisle": "Produce",
+"aka": [
+"white onion"
+],
+"shelf_days": 30,
+"type": "vegetable"
+},
+"white vinegar": {
+"aisle": "Sauces & condiments",
+"aka": [
+"distilled vinegar"
+],
+"shelf_days": 730,
+"type": "vinegar"
+},
+"white wine vinegar": {
+"aisle": "Sauces & condiments",
+"shelf_days": 730,
+"type": "vinegar"
+},
+"whole chicken": {
+"aisle": "Meat & seafood",
+"aka": [
+"roasting chicken"
+],
+"shelf_days": 2,
+"type": "meat"
+},
+"whole grain mustard": {
+"aisle": "Sauces & condiments",
+"aka": [
+"grainy mustard"
+],
+"shelf_days": 365,
+"type": "condiment"
+},
+"whole peeled tomatoes": {
+"aisle": "Canned & jarred",
+"aka": [
+"san marzano tomatoes",
+"canned tomatoes"
+],
+"shelf_days": 730,
+"type": "canned"
+},
+"whole wheat flour": {
+"aisle": "Baking",
+"shelf_days": 365,
+"type": "baking"
+},
+"wonton noodles": {
+"aisle": "Pasta, rice & grains",
+"pack": {
+"label": "12 oz pack",
+"size": 12,
+"unit": "oz"
+},
+"shelf_days": 14,
+"type": "pasta"
+},
+"worcestershire sauce": {
+"aisle": "Sauces & condiments",
+"aka": [
+"worcestershire"
+],
+"pack": {
+"label": "10 oz bottle",
+"size": 20,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"yellow curry paste": {
+"aisle": "Sauces & condiments",
+"pack": {
+"label": "4 oz can",
+"size": 7,
+"unit": "Tbsp"
+},
+"shelf_days": 365,
+"type": "condiment"
+},
+"yellow mustard": {
+"aisle": "Sauces & condiments",
+"aka": [
+"mustard"
+],
+"shelf_days": 365,
+"type": "condiment"
+},
+"yellow onions": {
+"aisle": "Produce",
+"aka": [
+"onion",
+"onions",
+"yellow onion"
+],
+"pack": {
+"label": "1 each",
+"size": 1,
+"unit": ""
+},
+"shelf_days": 30,
+"type": "vegetable"
+},
+"yellow squash": {
+"aisle": "Produce",
+"aka": [
+"summer squash"
+],
+"shelf_days": 7,
+"type": "vegetable"
+},
+"yuzu kosho": {
+"aisle": "Sauces & condiments",
+"shelf_days": 365,
+"type": "condiment"
+},
+"za'atar": {
+"aisle": "Spices & blends",
+"aka": [
+"zaatar"
+],
+"shelf_days": 730,
+"type": "spice"
+},
+"zucchini": {
+"aisle": "Produce",
+"aka": [
+"courgette",
+"zucchinis"
+],
+"pack": {
+"label": "1 each",
+"size": 1,
+"unit": ""
+},
+"shelf_days": 7,
+"type": "vegetable"
+}
+}
