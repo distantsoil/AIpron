@@ -4,7 +4,7 @@ def b64(p): return base64.b64encode(open(p, 'rb').read()).decode()
 CARDS = [
  dict(out='/home/claude/apron-public/docs/social-preview.png', logo='/home/claude/apron-public/app/web/favicon.svg', shot='/home/claude/apron-public/docs/screenshots/recipes.png',
       name='<span style="color:#B8860B">AI</span>pron', tag='Recipes, pantry, meal plans and one shopping list for the whole house.',
-      chips=['Self-hosted', 'Docker', 'Optional AI'], url='github.com/distantsoil/apron',
+      chips=['Self-hosted', 'Docker', 'Optional AI'], url='github.com/distantsoil/AIpron',
       bg='#F6F5F1', ink='#1C201E', mute='#5F665F', pri='#1F5C43', accent='#C99A1F', chipbg='#E3EEE7', frame='#FFFFFF'),
  dict(out='/home/claude/shaiker/docs/social-preview.png', logo='/home/claude/shaiker/app/web/favicon.svg', shot='/home/claude/shaiker/docs/screenshots/cocktails.png',
       name='sh<span style="color:#EBA43C">AI</span>ker', tag='Your home bar, ranked by what is on the shelf. Smart swaps, house syrups and party lists.',

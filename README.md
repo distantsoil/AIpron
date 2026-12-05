@@ -57,17 +57,17 @@ Open **http://localhost:8000** (or your server's address on port 8000). Then add
 
 ## Guides
 
-Short how-tos live in the [wiki](https://github.com/distantsoil/apron/wiki):
+Short how-tos live in [docs/guides](docs/guides/README.md):
 
 | | |
 |---|---|
-| [Installing](https://github.com/distantsoil/apron/wiki/Installing) | Docker, ports, time zone and where data lives |
-| [Updating](https://github.com/distantsoil/apron/wiki/Updating) | Getting a new version without losing anything |
-| [Backups](https://github.com/distantsoil/apron/wiki/Backups) | Download a copy, bring one back |
-| [Adding recipes](https://github.com/distantsoil/apron/wiki/Adding-recipes) | Typing, pasting, Paprika, sauces and blends |
-| [Connecting an AI model](https://github.com/distantsoil/apron/wiki/Connecting-an-AI-model) | Ask with Ollama, LM Studio or Claude |
-| [Calendar sync](https://github.com/distantsoil/apron/wiki/Calendar-sync) | Meals in Apple or Google Calendar |
-| [Using AIpron from Claude](https://github.com/distantsoil/apron/wiki/Using-AIpron-from-Claude) | The MCP connector |
+| [Installing](docs/guides/Installing.md) | Docker, ports, time zone and where data lives |
+| [Updating](docs/guides/Updating.md) | Getting a new version without losing anything |
+| [Backups](docs/guides/Backups.md) | Download a copy, bring one back |
+| [Adding recipes](docs/guides/Adding-recipes.md) | Typing, pasting, Paprika, sauces and blends |
+| [Connecting an AI model](docs/guides/Connecting-an-AI-model.md) | Ask with Ollama, LM Studio or Claude |
+| [Calendar sync](docs/guides/Calendar-sync.md) | Meals in Apple or Google Calendar |
+| [Using AIpron from Claude](docs/guides/Using-AIpron-from-Claude.md) | The MCP connector |
 
 Everything is also explained inside the app under **Help** (the **?** at the top).
 
@@ -77,7 +77,7 @@ AIpron is free for households. If it saves you a shop or two, you can help keep 
 
 [Ko-fi](https://ko-fi.com/distantsoil) · [GitHub Sponsors](https://github.com/sponsors/distantsoil) · [Stripe](https://donate.stripe.com/00wfZg3Hhgk3bV5eFw3Je00)
 
-Found a bug or want a feature? [Open an issue](https://github.com/distantsoil/apron/issues).
+Found a bug or want a feature? [Open an issue](https://github.com/distantsoil/AIpron/issues).
 
 ## License
 

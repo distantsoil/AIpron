@@ -1,4 +1,4 @@
-Required Notice: Copyright M Crowle-Groves (https://github.com/distantsoil/apron)
+Required Notice: Copyright M Crowle-Groves (https://github.com/distantsoil/AIpron)
 
 # PolyForm Noncommercial License 1.0.0
 

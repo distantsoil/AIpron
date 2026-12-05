@@ -1055,7 +1055,7 @@ async function settingsPage() {
       <label class="small row" style="gap:8px"><input type="checkbox" id="s-think" ${L.no_think ? 'checked' : ''}> Turn off "thinking" for faster answers (Qwen and similar models)</label>
       <p class="small muted" style="margin:0" id="s-llm-st">Changes here save on their own, like the rest of this page.</p>
       <h3 class="aisle">Other assistants</h3>
-      <p class="small" style="margin:0">Claude Code, Claude Desktop and other MCP clients on your network can use AIpron's recipes, pantry and plan at this address: <code class="cpy">${esc(location.origin)}/mcp</code>. <a href="${APP.repo}/wiki/Using-AIpron-from-Claude" target="_blank" rel="noopener">How to connect</a></p></section>
+      <p class="small" style="margin:0">Claude Code, Claude Desktop and other MCP clients on your network can use AIpron's recipes, pantry and plan at this address: <code class="cpy">${esc(location.origin)}/mcp</code>. <a href="${APP.repo}/blob/main/docs/guides/Using-AIpron-from-Claude.md" target="_blank" rel="noopener">How to connect</a></p></section>
     <section class="panel stack"><div class="row" style="justify-content:space-between"><h2>Calendar</h2><a class="small" href="#/help/calendar-setup">Help</a></div>
       <label class="small row" style="gap:8px">Dinner time <input type="time" id="s-dt" value="${esc(c.dinner_time)}" class="amt" style="width:120px"></label>
       <h3 class="aisle">Apple Calendar (subscribe)</h3>
@@ -1127,7 +1127,7 @@ async function settingsPage() {
 
 
 // ---------- about ----------
-const APP = { version: '0.27', repo: 'https://github.com/distantsoil/apron' };
+const APP = { version: '0.27', repo: 'https://github.com/distantsoil/AIpron' };
 const SUPPORT = [['Support on Ko-fi', 'https://ko-fi.com/distantsoil', '<path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17M10 11.5c-1-1-2.5-.5-2.5.8 0 1.4 2.5 2.7 2.5 2.7s2.5-1.3 2.5-2.7c0-1.3-1.5-1.8-2.5-.8z"/>'],
   ['Sponsor on GitHub', 'https://github.com/sponsors/distantsoil', '<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/>'],
   ['Give via Stripe', 'https://donate.stripe.com/00wfZg3Hhgk3bV5eFw3Je00', '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>']];
@@ -1154,7 +1154,7 @@ function aboutPage() {
       <p class="small muted" style="margin:0">This is a plain-English summary. The license text is what counts.</p></section>
     <section class="panel stack"><h2>Links</h2>
       <div class="hlist" style="grid-template-columns:1fr">
-        ${[['Source code', APP.repo, 'The code, and how to run your own copy with Docker', '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>'], ['Guides for setting up', APP.repo + '/wiki', 'Installing, updating, backups and connecting an AI model', '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>'], ['Report a problem or ask for a feature', APP.repo + '/issues', 'Opens GitHub Issues', '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>']]
+        ${[['Source code', APP.repo, 'The code, and how to run your own copy with Docker', '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>'], ['Guides for setting up', APP.repo + '/tree/main/docs/guides', 'Installing, updating, backups and connecting an AI model', '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>'], ['Report a problem or ask for a feature', APP.repo + '/issues', 'Opens GitHub Issues', '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>']]
           .map(([t, h, d, ic]) => `<a href="${h}" target="_blank" rel="noopener"><span class="hic big"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span><strong>${t}</strong><span class="small muted">${d}</span></span></a>`).join('')}</div></section>
     <section class="panel stack"><h2>Credits</h2>
       <p class="small" style="margin:0">Type set in Bricolage Grotesque and Instrument Sans (SIL Open Font License). Built with Python, Starlette and the Model Context Protocol SDK.</p>
