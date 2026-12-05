@@ -96,7 +96,7 @@ function recipeCard(c) {
     <div class="bd">
       <h2 class="rct"><a href="#/r/${c.id}">${esc(c.title)}</a></h2>
       ${c.subtitle ? `<div class="sub">${esc(c.subtitle)}</div>` : ''}
-      <div class="meta"><span>Have ${c.have} of ${c.total}</span><span>${mins(c)}</span></div>
+      <div class="meta"><span>Have ${c.have} of ${c.total}${Object.keys(c.swaps || {}).length ? ` <span class="swaptag" title="${esc(Object.entries(c.swaps).map(([n, w]) => `${w.use} for ${n}`).join('; '))}">${plural(Object.keys(c.swaps).length, 'swap')}</span>` : ''}</span><span>${mins(c)}</span></div>
       ${c.cooked ? `<div class="small" style="color:var(--green);font-weight:600">${c.score < 0 ? 'Skip next time · ' : ''}made ${c.cooked}×</div>` : ''}
       <div class="bar" aria-hidden="true"><i style="width:${c.pct}%"></i></div>
       <div class="need">${esc(need)}</div>
@@ -139,8 +139,8 @@ async function recipe(id) {
   const can4 = (r.servings || []).includes(4) || r.ingredients.some((i) => i.qty_4 != null);
   const main = r.ingredients.filter((i) => (i.group || 'main') === 'main');
   const opts = r.ingredients.filter((i) => (i.group || 'main') !== 'main');
-  const ingLi = (i) => `<li class="${i.skipped ? 'skip' : ''}"><button type="button" class="dotbtn" data-pan="${esc(i.canonical)}" aria-label="${i.have ? 'Remove from' : 'Add to'} pantry: ${esc(i.canonical)}" aria-pressed="${i.have}"><span class="dot ${i.have ? 'on' : ''}"></span></button>
-    <span style="flex:1">${esc(i.name)}${i.note && /^or /i.test(i.note) ? ` <span class="small muted">${esc(i.note)}</span>` : ''}</span><span class="q">${i.skipped ? 'we skip this' : esc(showQty(i))}</span>
+  const ingLi = (i) => `<li class="${i.skipped ? 'skip' : ''}"><button type="button" class="dotbtn" data-pan="${esc(i.canonical)}" aria-label="${i.have && !i.swap ? 'Remove from' : 'Add to'} pantry: ${esc(i.canonical)}" aria-pressed="${i.have && !i.swap}"><span class="dot ${i.swap ? 'swap' : i.have ? 'on' : ''}"></span></button>
+    <span style="flex:1">${esc(i.name)}${i.note && /^or /i.test(i.note) ? ` <span class="small muted">${esc(i.note)}</span>` : ''}${i.swap ? `<span class="small swapnote">Using your ${esc(i.swap.use)}.${i.swap.how ? ' ' + esc(i.swap.how) : ''}</span>` : ''}</span><span class="q">${i.skipped ? 'we skip this' : esc(showQty(i))}</span>
     <button type="button" class="skipbtn" data-skip="${esc(i.canonical)}" data-on="${i.skipped ? 1 : 0}" aria-label="${i.skipped ? 'Stop skipping' : 'Always skip'} ${esc(i.canonical)}">${i.skipped ? 'unskip' : 'skip'}</button></li>${i.kit || i.basic_id ? `<li class="kit small"><span>${i.kit ? `Make it: ${esc(i.kit.how)} ` : ''}${i.basic_id ? `<a href="#/r/${i.basic_id}">Full recipe →</a>` : ''}</span></li>` : ''}`;
   const have = main.filter((i) => i.have).length;
   app.innerHTML = `
@@ -251,10 +251,11 @@ async function pantryPage() {
     </div>
     <aside class="side">
       <section class="dark ready"><h2>You can cook now</h2>
-        ${p.ready.length ? p.ready.map((r) => `<a href="#/r/${r.id}">${esc(r.title)} <span class="small" style="font-weight:400;opacity:.8">${mins(r)}</span></a>`).join('') : '<p style="margin:8px 0 0;opacity:.85">Nothing fully covered yet. See what is one ingredient away.</p>'}
+        ${p.ready.length ? p.ready.map((r) => `<a href="#/r/${r.id}">${esc(r.title)} <span class="small" style="font-weight:400;opacity:.8">${mins(r)}</span></a>`).join('') : '<p style="margin:8px 0 0;opacity:.85">Nothing fully covered yet. See what is almost there.</p>'}
       </section>
-      <section class="panel stack"><h2 style="font-size:20px">One ingredient away</h2>
-        ${p.close.filter((c) => c.missing.length === 1).slice(0, 8).map((c) => `<a href="#/r/${c.id}" style="display:flex;flex-direction:column;padding:8px 0;border-bottom:1px solid var(--line2);text-decoration:none;color:var(--ink)"><strong>${esc(c.title)}</strong><span class="small" style="color:var(--need)">Buy: ${esc(c.missing[0])}</span></a>`).join('') || '<p class="small muted" style="margin:0">Add a few more items to see suggestions.</p>'}
+      <section class="panel stack"><h2 style="font-size:20px">Almost there</h2>
+        <p class="small muted" style="margin:0">Recipes you could make after buying three things or fewer.</p>
+        ${p.close.map((c) => `<a href="#/r/${c.id}" class="almost"><strong>${esc(c.title)}</strong><span class="small" style="color:var(--need)">Buy: ${esc(c.missing.join(', '))}</span>${Object.keys(c.swaps || {}).length ? `<span class="small muted">Swapping in your ${esc(Object.values(c.swaps).map((w) => w.use).join(', '))}</span>` : ''}</a>`).join('') || '<p class="small muted" style="margin:0">Nothing is within three items yet. Add fresh basics like onions, garlic, lemons and a protein to see suggestions.</p>'}
       </section>
     </aside>
   </div>`;
@@ -492,7 +493,9 @@ async function askPage(pre) {
     log.insertAdjacentHTML('beforeend', `<div class="msg user">${esc(text)}</div><div class="msg assistant pending">Thinking<span class="dots">...</span></div>`);
     q.value = ''; log.lastElementChild.scrollIntoView({ block: 'nearest' });
     try {
-      const r = await api('ask', { messages: CHAT });
+      const pend = log.querySelector('.pending:last-child'), t0 = Date.now();
+      const tick = setInterval(() => { const n = Math.round((Date.now() - t0) / 1000); if (pend && n >= 15) pend.innerHTML = `Still working (${n} s). Local models can take a minute.`; }, 1000);
+      const r = await api('ask', { messages: CHAT }).finally(() => clearInterval(tick));
       const a = r.error ? r.error : r.answer || '(no answer)';
       if (!r.error) CHAT.push({ role: 'assistant', content: a }); else CHAT.pop();
       const quick = [];
@@ -784,7 +787,7 @@ const HELP = [
    <li><strong>Use soon</strong> is a flag for things you want to get through first.</li>
    <li><strong>Use by:</strong> perishables in the fridge or pantry get a date, which is the day they went in plus how long they usually keep. Freezer items don't. These are rules of thumb, not food-safety advice.</li>
    <li><strong>Ingredients we always skip</strong> never reach a shopping list and never count against a recipe.</li>
-   <li><strong>You can cook now / One ingredient away</strong> update as the pantry changes.</li></ul>`],
+   <li><strong>You can cook now / Almost there</strong> update as the pantry changes. Almost there lists recipes three or fewer items short, counting swaps you already have.</li></ul>`],
   ['plan', 'Meal plan & shopping list', `<ul><li>Use <strong>Previous</strong> and <strong>Next</strong> to plan this week, next week or later. Meal plan, List and Calendar all show the same week, and anything you add from Recipes goes into that week.</li>
    <li><strong>Suggest meals</strong> picks dinners that share ingredients, so less goes to waste. <strong>Add another meal</strong> ranks more ideas: ones that use your leftovers first, then ones that reuse what you're buying.</li>
    <li>The <strong>✕</strong> on a planned meal takes it off the plan. Most changes like this show <em>Undo</em> for a few seconds.</li>
@@ -1078,7 +1081,10 @@ async function settingsPage() {
     const out = $('#s-test-out'); out.textContent = 'Testing...';
     const r = await api('settings/test', { provider: $('#s-prov').value, url: $('#s-url').value, key: $('#s-key').value });
     if (r.ok) { out.innerHTML = `<span style="color:var(--green);font-weight:600">Connected.</span> ${r.models.length} model${r.models.length === 1 ? '' : 's'} available.`;
-      const cur = $('#s-model').value; $('#s-model').innerHTML = r.models.map((m) => `<option ${m === cur ? 'selected' : ''}>${esc(m)}</option>`).join(''); saveLLM(); }
+      const cur = $('#s-model').value; $('#s-model').innerHTML = r.models.map((m) => `<option ${m === cur ? 'selected' : ''}>${esc(m)}</option>`).join(''); await saveLLM();
+      out.insertAdjacentHTML('beforeend', ' <span class="muted">Checking it answers...</span>');
+      const pr = await api('ask/status?probe=1');
+      out.lastElementChild.outerHTML = pr.ok ? `<span>It answered in ${pr.seconds} s.</span>` : `<br><span class="spoiltxt">It lists models but didn't answer.</span> ${esc(pr.error)}`; }
     else out.innerHTML = `<span class="spoiltxt">Couldn't connect.</span> ${esc(r.error)}`;
   };
   const saveLLM = async () => {
@@ -1115,7 +1121,7 @@ async function settingsPage() {
 
 
 // ---------- about ----------
-const APP = { version: '0.24', repo: 'https://github.com/distantsoil/apron' };
+const APP = { version: '0.25', repo: 'https://github.com/distantsoil/apron' };
 const SUPPORT = [['Support on Ko-fi', 'https://ko-fi.com/distantsoil', '<path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17M10 11.5c-1-1-2.5-.5-2.5.8 0 1.4 2.5 2.7 2.5 2.7s2.5-1.3 2.5-2.7c0-1.3-1.5-1.8-2.5-.8z"/>'],
   ['Sponsor on GitHub', 'https://github.com/sponsors/distantsoil', '<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/>'],
   ['Give via Stripe', 'https://donate.stripe.com/00wfZg3Hhgk3bV5eFw3Je00', '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>']];

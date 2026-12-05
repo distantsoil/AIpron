@@ -1,7 +1,7 @@
 """Apron: recipe database, pantry, meal planning and shopping lists.
 Web UI (/), JSON API (/api/*) and an MCP endpoint (/mcp) share one engine.
 Recipes live as JSON files in /data/recipes (source of truth); pantry, plan and list state live in /data/state.db."""
-import os, json, re, glob, sqlite3, threading, time, itertools
+import os, socket, json, re, glob, sqlite3, threading, time, itertools
 from mcp.server.fastmcp import FastMCP
 from starlette.responses import JSONResponse, FileResponse, Response
 from starlette.staticfiles import StaticFiles
@@ -53,18 +53,24 @@ def load():
     # Built-in starter catalog (names, types, aisles, shelf life, pack sizes). The household's own files win:
     # a catalog name never renames anything they already use, it only fills gaps.
     CAT = jload(CATALOG, {}) or {}
-    mine = set(ALIASES) | set(ALIASES.values()) | set(PKG) | set(AISLES)
+    # Names the recipes already use. A catalog group (a name plus its other names) adopts the recipes' name, so
+    # typing "cumin" lands on the recipes' "ground cumin". Names the recipes use are never renamed.
+    used = set(ALIASES.values()) | set(PKG) | set(AISLES)
     for f in glob.glob(f'{RDIR}/*.json'):
-        mine |= {(i.get('canonical') or i.get('name') or '').strip().lower() for i in (jload(f, {}) or {}).get('ingredients', [])}
-    mine |= {(i.get('canonical') or i.get('name') or '').strip().lower() for b in (jload(f'{DATA}/basics.json', []) or []) for i in b.get('ingredients', [])}
-    try:
-        with sqlite3.connect(f'{DATA}/state.db') as c:
-            mine |= {r[0] for t in ('pantry', 'skip') for r in c.execute(f'select item from {t}')}
-    except Exception:
-        pass
-    ALIASES = {**{a: n for n, e in CAT.items() for a in [n] + e.get('aka', []) if a not in mine}, **{x: x for x in mine if x}, **ALIASES}
-    AISLES = {**{n: e['aisle'] for n, e in CAT.items()}, **AISLES}
-    PKG = {**{n: {**e.get('pack', {}), 'shelf_days': e['shelf_days']} for n, e in CAT.items()}, **PKG}
+        used |= {(i.get('canonical') or i.get('name') or '').strip().lower() for i in (jload(f, {}) or {}).get('ingredients', [])}
+    used |= {(i.get('canonical') or i.get('name') or '').strip().lower() for b in (jload(f'{DATA}/basics.json', []) or []) for i in b.get('ingredients', [])}
+    used.discard('')
+    cat_alias, cat_target = {}, {}
+    for n, e in CAT.items():
+        group = [n] + e.get('aka', [])
+        inuse = [x for x in group if x in used]
+        target = n if n in inuse else (inuse[0] if inuse else n)
+        cat_target[n] = target
+        for a in group:
+            cat_alias[a] = a if a in inuse else target
+    ALIASES = {**{x: x for x in used}, **cat_alias, **ALIASES}
+    AISLES = {**{cat_target[n]: e['aisle'] for n, e in CAT.items()}, **{n: e['aisle'] for n, e in CAT.items()}, **AISLES}
+    PKG = {**{k: {**e.get('pack', {}), 'shelf_days': e['shelf_days']} for n, e in CAT.items() for k in {n, cat_target[n]}}, **PKG}
     out = {}
     for p in sorted(glob.glob(f'{RDIR}/*.json')):
         r = jload(p)
@@ -144,9 +150,43 @@ def skip_update(add=(), remove=()):
             c.execute('delete from skip where item=?', (canon(r),))
     return sorted(skip_set())
 
+# Things you have that stand in for things a recipe asks for. need -> [(what you have, how to use it)]
+DRIED = 'Dried works: use about a third as much.'
+SUBS = {
+    'chipotle chile paste': [('chipotle peppers in adobo', 'Mince a pepper with a spoonful of its sauce.')],
+    'white cheddar cheese': [('cheddar cheese', '')],
+    'monterey jack cheese': [('cheddar cheese', 'Sharper, and melts a little less smoothly.')],
+    'shredded cheddar and monterey jack cheese': [('cheddar cheese', '')],
+    'corn': [('canned corn', "Drain and pat dry; it won't char as much.")],
+    'cooked white rice': [('long grain white rice', 'Cook it first.'), ('jasmine rice', 'Cook it first.')],
+    'cooked farro': [('farro', 'Cook it first.')],
+    'pearl couscous': [('couscous', 'Finer, and cooks faster.')],
+    'lo mein noodles': [('udon noodles', ''), ('stir fry rice noodles', '')],
+    'wonton noodles': [('udon noodles', ''), ('stir fry rice noodles', '')],
+    'ramen noodles': [('udon noodles', ''), ('stir fry rice noodles', ''), ('pho noodles', '')],
+    'pork roast': [('pork loin', '')],
+    'sweet paprika': [('paprika', 'Same thing.')],
+    'tomato paste': [('tomato sauce', 'Simmer it down first; the flavor is milder.')],
+    'light brown sugar': [('brown sugar', 'Same thing, a little deeper.')],
+    'brown sugar': [('light brown sugar', '')],
+    'parsley': [('dried parsley', DRIED)], 'thyme': [('dried thyme', DRIED)], 'rosemary': [('dried rosemary', DRIED)],
+    'sage': [('dried sage', DRIED)], 'mint': [('dried mint', DRIED)], 'dill': [('dried dill', DRIED)],
+    'oregano': [('dried oregano', DRIED)], 'basil': [('dried basil', DRIED + ' Fine cooked in, not as a garnish.')],
+}
+SWAPS = {}
+
 def have_set():
-    """Counts as 'have': pantry, staples, and ingredients the household always leaves out."""
-    return {canon(p['item']) for p in pantry()} | STAPLES | skip_set()
+    """Counts as 'have': pantry, staples, ingredients the household always leaves out, and anything a pantry item stands in for."""
+    base = {canon(p['item']) for p in pantry()} | STAPLES | skip_set()
+    SWAPS.clear()
+    for need, opts in SUBS.items():
+        if need in base:
+            continue
+        for item, how in opts:
+            if canon(item) in base:
+                SWAPS[need] = {'use': item, 'how': how}
+                break
+    return base | set(SWAPS)
 
 def visible():
     """Meals only: hides duplicate cards and Basics (sauces, blends)."""
@@ -189,7 +229,7 @@ def card(r, have=None, stats=None):
     miss = [n for n in r['needs'] if n not in have]
     return {'id': r['id'], 'title': r['title'], 'subtitle': r.get('subtitle'), 'time_min': r.get('time_min'),
             'time_max': r.get('time_max'), 'tags': r.get('tags', []), 'have': len(got), 'total': len(r['needs']),
-            'missing': miss, 'pct': round(100 * len(got) / max(1, len(r['needs']))),
+            'missing': miss, 'pct': round(100 * len(got) / max(1, len(r['needs']))), 'swaps': {n: SWAPS[n] for n in got if n in SWAPS},
             'cooked': st.get('times', 0), 'last_cooked': st.get('last'), 'score': st.get('score', 0), 'fav': bool(st.get('fav')), 'added': r.get('source') in ('Added', 'Paprika'), 'basic': r.get('kind') == 'basic',
             'hero': f"/img/{r['id']:04d}-hero.jpg" if os.path.exists(f"{IMG}/{r['id']:04d}-hero.jpg") else None}
 
@@ -205,7 +245,7 @@ def recipe_full(r, servings=2):
     k = 'qty_4' if servings == 4 else 'qty_2'
     have = have_set()
     ings = [dict(i, qty=i.get(k), qty_text=(fmt_qty(i.get(k)) + (' ' + i['unit'] if i.get('unit') else '')).strip(),
-                 have=i['canonical'] in have) for i in r.get('ingredients', [])]
+                 have=i['canonical'] in have, swap=SWAPS.get(i['canonical'])) for i in r.get('ingredients', [])]
     steps = [dict(s, img=f"/img/{r['id']:04d}-s{s['n']}.jpg" if os.path.exists(f"{IMG}/{r['id']:04d}-s{s['n']}.jpg") else None)
              for s in r.get('steps', [])]
     sk = skip_set()
@@ -1097,7 +1137,7 @@ async def a_pantry(req):
                 c.execute('update pantry set qty=?, unit=? where item=?', (pa['qty'] if pa else None, (pa['unit'] or '') if pa and pa['qty'] is not None else None, b['set_amount']))
     idx = ingredient_index()
     return J({'updated': (pantry_stamp()), 'items': [dict(p, uses=len(idx.get(p['item'], []))) for p in pantry()],
-              'ready': can_make(0)[:8], 'close': can_make(1)[:12],
+              'ready': can_make(0)[:8], 'close': [c for c in can_make(3) if c['missing']][:10],
               'common': [n for n, v in sorted(idx.items(), key=lambda kv: -len(kv[1]))[:40]], 'skip': sorted(skip_set()),
               'all_ingredients': sorted(set(idx) | set(CAT))})
 
@@ -1427,7 +1467,7 @@ ASK_TOOLS = {
     'get_recipe': (lambda a: recipe_full(R[int(a['recipe_id'])], int(a.get('servings') or 2)) if int(a.get('recipe_id', 0)) in R else {'error': 'not found'},
         'Full recipe with ingredients, quantities and steps.', {'recipe_id': 'integer', 'servings': 'integer'}),
     'what_can_we_make': (lambda a: can_make(int(a.get('max_missing') or 0), int(a.get('max_minutes') or 0))[:15],
-        'Recipes makeable from the pantry, or missing at most max_missing items.', {'max_missing': 'integer', 'max_minutes': 'integer'}),
+        'Recipes makeable from the pantry, or missing at most max_missing items (use 3 for "closest"/"almost there"). Sorted fewest missing first: the first result is the closest. "swaps" lists pantry items standing in for an ingredient.', {'max_missing': 'integer', 'max_minutes': 'integer'}),
     'recipes_using': (lambda a: recipes_using(a.get('ingredients') or [], int(a.get('max_minutes') or 0))[:15],
         'Recipes that use any of these ingredients.', {'ingredients': 'array', 'max_minutes': 'integer'}),
     'what_else_could_we_make': (lambda a: unlocks(a.get('recipe_ids') or None, (int(a['max_extra']) if a.get('max_extra') else None)),
@@ -1478,6 +1518,30 @@ def _run_tool(fn, args):
         out = {'error': str(e)}
     return json.dumps(_slim(out))[:12000]
 
+ASK_BUDGET = int(os.environ.get('ASK_TIMEOUT', '150'))  # seconds for a whole answer, tool steps included
+
+def _ask_err(e):
+    if isinstance(e, (TimeoutError, socket.timeout)) or 'timed out' in str(e).lower():
+        return ("The model server is reachable but didn't answer in time. It may be busy with another request or stuck; "
+                "restarting it usually fixes this. A smaller or faster model also helps.")
+    return f'Could not reach the model: {getattr(e, "read", lambda: b"")().decode()[:200] or e}'
+
+def ask_probe():
+    """Ask the model for a couple of words, to tell 'listening' apart from 'actually answering'."""
+    cfg = llm_cfg(); t = time.time()
+    try:
+        model = _model()
+        if cfg['provider'] == 'anthropic':
+            _http(cfg['url'] + '/messages', {'model': model, 'max_tokens': 5, 'messages': [{'role': 'user', 'content': 'Say OK.'}]}, _auth(cfg), timeout=25)
+        else:
+            body = {'model': model, 'messages': [{'role': 'user', 'content': 'Say OK.'}], 'max_tokens': 5}
+            if cfg['no_think']:
+                body['chat_template_kwargs'] = {'enable_thinking': False}
+            _http(cfg['url'] + '/chat/completions', body, _auth(cfg), timeout=25)
+        return {'ok': True, 'model': model, 'seconds': round(time.time() - t, 1)}
+    except Exception as e:
+        return {'ok': False, 'error': _ask_err(e)}
+
 def ask(messages):
     cfg = llm_cfg()
     if not cfg['url']:
@@ -1489,14 +1553,16 @@ def ask(messages):
     system = SYS + ask_context()
     convo = [m for m in messages if m.get('role') in ('user', 'assistant')][-12:]
     used = []
+    t0 = time.time()
+    left = lambda: max(15, ASK_BUDGET - (time.time() - t0))
     if cfg['provider'] == 'anthropic':
         tools = [{'name': t['function']['name'], 'description': t['function']['description'], 'input_schema': t['function']['parameters']} for t in _tool_schema()]
         msgs = [{'role': m['role'], 'content': m['content']} for m in convo]
         for _ in range(6):
             try:
-                res = _http(cfg['url'] + '/messages', {'model': model, 'system': system, 'messages': msgs, 'tools': tools, 'max_tokens': 1500}, _auth(cfg))
+                res = _http(cfg['url'] + '/messages', {'model': model, 'system': system, 'messages': msgs, 'tools': tools, 'max_tokens': 1500}, _auth(cfg), timeout=left())
             except Exception as e:
-                return {'error': f'Could not reach the model: {getattr(e, "read", lambda: b"")().decode()[:200] or e}'}
+                return {'error': _ask_err(e)}
             blocks = res.get('content', [])
             calls = [b2 for b2 in blocks if b2.get('type') == 'tool_use']
             if not calls:
@@ -1514,9 +1580,9 @@ def ask(messages):
         if cfg['no_think']:
             body['chat_template_kwargs'] = {'enable_thinking': False}
         try:
-            res = _http(cfg['url'] + '/chat/completions', body, _auth(cfg))
+            res = _http(cfg['url'] + '/chat/completions', body, _auth(cfg), timeout=left())
         except Exception as e:
-            return {'error': f'Could not reach the model: {getattr(e, "read", lambda: b"")().decode()[:200] or e}'}
+            return {'error': _ask_err(e)}
         m = res['choices'][0]['message']
         calls = m.get('tool_calls') or []
         if not calls:
@@ -1691,6 +1757,9 @@ async def a_ask(req):
 async def a_ask_status(req):
     if not llm_cfg()['url']:
         return J({'ok': False, 'reason': 'not configured'})
+    if qp(req, 'probe'):
+        import anyio
+        return J(await anyio.to_thread.run_sync(ask_probe))
     try:
         return J({'ok': True, 'model': _model()})
     except Exception as e:
