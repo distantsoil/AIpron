@@ -4,10 +4,10 @@ const app = $('#app');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const api = async (p, body) => {
   const r = await fetch('/api/' + p, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
-  if (!r.ok) throw new Error(r.status >= 500 ? 'Apron had a problem on the server' : r.status === 404 ? 'That page or item no longer exists' : `Apron said no (${r.status})`);
+  if (!r.ok) throw new Error(r.status >= 500 ? 'AIpron had a problem on the server' : r.status === 404 ? 'That page or item no longer exists' : `AIpron said no (${r.status})`);
   return r.json();
 };
-window.addEventListener('unhandledrejection', (e) => { e.preventDefault(); toast(/fetch|network|load failed/i.test(String(e.reason && e.reason.message)) ? "Couldn't reach Apron. Check the connection and try again." : `That didn't work: ${(e.reason && e.reason.message) || 'unknown error'}`); });
+window.addEventListener('unhandledrejection', (e) => { e.preventDefault(); toast(/fetch|network|load failed/i.test(String(e.reason && e.reason.message)) ? "Couldn't reach AIpron. Check the connection and try again." : `That didn't work: ${(e.reason && e.reason.message) || 'unknown error'}`); });
 const S = { time: localStorage.getItem('t') || '0', sort: localStorage.getItem('s') || 'match', q: '', servings: 2, plan: new Set(), planWeek: sessionStorage.getItem('pw') || null };
 try { S.time = sessionStorage.getItem('t') || S.time; } catch (e) {}
 const X = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
@@ -286,7 +286,7 @@ function listText(p) {
   p.list.to_buy.filter((i) => !i.checked).forEach((i) => (by[i.aisle] = by[i.aisle] || []).push(`- ${i.item}${i.buy ? ` (${i.buy})` : i.amount ? ` (${i.amount})` : ''}`));
   const ex = (p.list.extras || []).filter((e) => !e.checked).map((e) => `- ${e.item}${e.amount ? ` (${e.amount})` : ''}`);
   if (ex.length) by['Extras'] = ex;
-  return 'Apron shopping list\n\n' + Object.entries(by).map(([a, l]) => a + '\n' + l.join('\n')).join('\n\n');
+  return 'AIpron shopping list\n\n' + Object.entries(by).map(([a, l]) => a + '\n' + l.join('\n')).join('\n\n');
 }
 const thumb = (m) => `<div class="th">${m.hero ? `<img src="${m.hero}" alt="">` : ''}</div>`;
 function headsUp(p) {
@@ -299,7 +299,7 @@ function headsUp(p) {
     const names = quick.map((i, k) => `<strong>${esc(k ? i.item : i.item[0].toUpperCase() + i.item.slice(1))}</strong>`);
     const joined = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
     return `<section class="headsup" role="note"><h2>Heads up: some of this won't last the week <a class="qmark" href="#/help/fresh" aria-label="Help: perishables" style="text-decoration:none;color:inherit">?</a></h2>
-      <p>${joined} ${quick.length > 1 ? 'keep' : 'keeps'} only about ${plural(Math.min(...quick.map((i) => i.shelf_days)), 'day')} in the fridge. ${noDay ? 'Give the meals that use them days, and Apron will tell you when to buy each one, or cook those meals first.' : 'Cook the meals that use them first, or freeze them when you get home.'}</p>
+      <p>${joined} ${quick.length > 1 ? 'keep' : 'keeps'} only about ${plural(Math.min(...quick.map((i) => i.shelf_days)), 'day')} in the fridge. ${noDay ? 'Give the meals that use them days, and AIpron will tell you when to buy each one, or cook those meals first.' : 'Cook the meals that use them first, or freeze them when you get home.'}</p>
       <p class="small" style="margin:0">Fresh meat and fish keep about 2 days in the fridge, and soft herbs and greens about 5. Buying them now and freezing works too.</p></section>`;
   }
   const lines = later.slice(0, 3).map((i) => { const w = i.windows[0]; const meals = p.meals.filter((m) => w.meal_days.includes(m.day) && (i.recipes || []).includes(m.title));
@@ -451,7 +451,7 @@ async function ingredientsPage() {
   <td class="r small">${i.recipes.slice(0, 8).map((r) => `<a href="#/r/${r.id}">${esc(r.title)}</a>`).join(', ')}${i.recipes.length > 8 ? ` +${i.recipes.length - 8}` : ''}</td></tr>`).join('')}
   </tbody></table>
   <h2 style="margin:36px 0 6px">Spice blends</h2>
-  <p class="muted" style="margin:0 0 14px;max-width:66ch">The meal kits ship these premixed. Cards list the components; ratios are Apron's suggested home mix.</p>
+  <p class="muted" style="margin:0 0 14px;max-width:66ch">The meal kits ship these premixed. Cards list the components; ratios are AIpron's suggested home mix.</p>
   <div class="pgrid">${blends.map((b) => `<section class="panel stack" style="padding:18px"><h3 style="font-size:18px">${esc(b.name)}</h3>
     ${b.ratio ? `<ul style="margin:0;padding-left:18px">${b.ratio.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p style="margin:0">${esc(b.components.join(', '))}</p>`}
     ${b.recipe ? `<p class="small muted" style="margin:0">From <a href="#/r/${b.recipe_id}">${esc(b.recipe)}</a></p>` : ''}${b.tip ? `<p class="small muted" style="margin:0">${esc(b.tip)}</p>` : ''}</section>`).join('')}</div>`;
@@ -477,8 +477,8 @@ async function askPage(pre) {
   const chips = ['If we buy this week\'s list, what else can we make?', 'What can we make tonight in 30 minutes?', 'We have ground pork and bok choy to use up. Ideas?', 'Plan 4 dinners under 45 minutes that share ingredients', 'Which one extra item would unlock the most recipes?'];
   app.innerHTML = `
   <div class="askwrap">
-    <div><h1>Ask Apron</h1>
-    ${st.ok ? (localStorage.getItem('askIntro') === 'hidden' ? '' : `<section class="callout" role="note"><div><strong>Ask connects Apron to your own AI model${st.model ? ` (${esc(st.model)})` : ''}.</strong>
+    <div><h1>Ask AIpron</h1>
+    ${st.ok ? (localStorage.getItem('askIntro') === 'hidden' ? '' : `<section class="callout" role="note"><div><strong>Ask connects AIpron to your own AI model${st.model ? ` (${esc(st.model)})` : ''}.</strong>
         <p style="margin:4px 0 0">It reads your recipes, pantry and meal plan before it answers, so you can ask things like "what can we make tonight?" or "how do I make this sauce?". It can add meals to the plan or update the pantry when you ask it to. It only searches the web if you say yes.</p>
         <p class="small" style="margin:6px 0 0"><a href="#/help/ask">How Ask works</a> · <a href="#/settings">Change the model</a></p></div>
         <button type="button" class="x" id="askintro-x" aria-label="Dismiss">${X}</button></section>`)
@@ -506,7 +506,7 @@ async function askPage(pre) {
       if (!r.error) CHAT.push({ role: 'assistant', content: a }); else CHAT.pop();
       const quick = [];
       if (/search the web\?/i.test(a)) quick.push('Yes, search the web');
-      if (/save (this|it)[^?]*\?/i.test(a)) quick.push('Yes, save it to Apron');
+      if (/save (this|it)[^?]*\?/i.test(a)) quick.push('Yes, save it to AIpron');
       log.lastElementChild.outerHTML = `<div class="msg assistant">${md(a)}${r.tools_used && r.tools_used.length ? `<div class="small muted">Looked up: ${esc([...new Set(r.tools_used.map((t) => t.replace(/_/g, ' ')))].join(', '))}</div>` : ''}${quick.length ? `<div class="row" style="margin-top:8px">${quick.map((q) => `<button type="button" class="btn sm" data-quickask="${esc(q)}">${esc(q)}</button>`).join('')}</div>` : ''}</div>`;
       log.querySelectorAll('[data-quickask]').forEach((b) => b.onclick = () => { b.parentElement.remove(); send(b.dataset.quickask); });
       sessionStorage.setItem('chat', JSON.stringify(CHAT));
@@ -534,7 +534,7 @@ function cookedDialog(id, title, after) {
         <label><input type="radio" name="r" value="1"> Loved it</label><label><input type="radio" name="r" value="0" checked> Fine</label><label><input type="radio" name="r" value="-1"> Skip next time</label></div></fieldset>
     ${(() => { const ppl = ((S.cfg && S.cfg.people) || '').split(',').map((n) => n.trim()).filter(Boolean); return ppl.length ? `<label class="small">Who's rating <select name="who" class="text sel"><option>Everyone</option>${ppl.map((n) => `<option>${esc(n)}</option>`).join('')}</select></label>` : '<input type="hidden" name="who" value=""><p class="small muted" style="margin:0">To rate meals per person, add names in <a href="#/settings">Settings</a>.</p>'; })()}
     <label class="small stack" style="gap:4px">Note (optional)<input name="note" class="text" placeholder="More garlic next time"></label>
-    <label class="small row" style="gap:8px;align-items:flex-start"><input type="checkbox" name="deduct" checked style="margin-top:3px"><span>Take what it used out of the pantry<br><span class="muted">Untick if you used things that aren't in Apron's pantry.</span></span></label>
+    <label class="small row" style="gap:8px;align-items:flex-start"><input type="checkbox" name="deduct" checked style="margin-top:3px"><span>Take what it used out of the pantry<br><span class="muted">Untick if you used things that aren't in AIpron's pantry.</span></span></label>
     <div class="row"><button class="btn primary" value="ok">Save</button><button class="btn" value="cancel">Cancel</button></div></form>`;
   document.body.appendChild(d);
   d.addEventListener('close', async () => {
@@ -633,7 +633,7 @@ async function addPage() {
       <div id="prev" class="small"></div>
       <div class="row"><button type="button" class="btn" id="pv">Check ingredients</button><button class="btn primary">${kind === 'basic' ? 'Save to Sauces & blends' : 'Save recipe'}</button></div></form>
     <section class="panel stack"><h2>Import from Paprika</h2>
-      <p class="small muted" style="margin:0">In Paprika: select recipes, then File → Export → Paprika Recipe Format. Choose the <code>.paprikarecipes</code> file here. Photos come across; recipes already in Apron are skipped.</p>
+      <p class="small muted" style="margin:0">In Paprika: select recipes, then File → Export → Paprika Recipe Format. Choose the <code>.paprikarecipes</code> file here. Photos come across; recipes already in AIpron are skipped.</p>
       <div class="row">${fileBtn('pf', '.paprikarecipes,.paprikarecipe', 'Choose a Paprika file')}<span class="small muted" id="pfn">No file chosen</span><button type="button" class="btn primary" id="pgo">Import</button></div><div id="pres" class="small"></div></section></div>`;
   const f = $('#af');
   app.querySelector('#af .seg').onclick = (e) => { const b = e.target.closest('button'); if (b && b.dataset.v !== kind) { S.addKind = b.dataset.v; addPage(); } };
@@ -767,8 +767,8 @@ async function calendarPage() {
 
 // ---------- help ----------
 const HELP = [
-  ['start', 'Getting started', `<p>Apron holds your recipe cards, knows what's in the house, and builds the shopping list. A normal week looks like this:</p>
-   <ol><li><strong>Pantry:</strong> tell Apron what you already have. Everyone in the house sees the same list.</li>
+  ['start', 'Getting started', `<p>AIpron holds your recipe cards, knows what's in the house, and builds the shopping list. A normal week looks like this:</p>
+   <ol><li><strong>Pantry:</strong> tell AIpron what you already have. Everyone in the house sees the same list.</li>
    <li><strong>Recipes:</strong> pick 4 or 5 dinners. Each card shows how much you already have ("Have 6 of 11").</li>
    <li><strong>Calendar:</strong> drag each meal onto a day.</li>
    <li><strong>List:</strong> shop from the list. Tap <em>Done shopping</em> when you're back.</li>
@@ -793,7 +793,7 @@ const HELP = [
    <li><strong>Use soon</strong> is a flag for things you want to get through first.</li>
    <li><strong>Use by:</strong> perishables in the fridge or pantry get a date, which is the day they went in plus how long they usually keep. Freezer items don't. These are rules of thumb, not food-safety advice.</li>
    <li><strong>Ingredients we always skip</strong> never reach a shopping list and never count against a recipe.</li>
-   <li><strong>You can cook now / Almost there</strong> update as the pantry changes. Almost there lists recipes three or fewer items short, counting swaps you already have.</li><li><strong>Typos are fine.</strong> Apron recognizes common names and misspellings ("tumeric", "parmesean", "green onions"). Clear typos are corrected for you; close calls ask "Did you mean...?" and keep what you typed.</li></ul>`],
+   <li><strong>You can cook now / Almost there</strong> update as the pantry changes. Almost there lists recipes three or fewer items short, counting swaps you already have.</li><li><strong>Typos are fine.</strong> AIpron recognizes common names and misspellings ("tumeric", "parmesean", "green onions"). Clear typos are corrected for you; close calls ask "Did you mean...?" and keep what you typed.</li></ul>`],
   ['plan', 'Meal plan & shopping list', `<ul><li>Use <strong>Previous</strong> and <strong>Next</strong> to plan this week, next week or later. Meal plan, List and Calendar all show the same week, and anything you add from Recipes goes into that week.</li>
    <li><strong>Suggest meals</strong> picks dinners that share ingredients, so less goes to waste. <strong>Add another meal</strong> ranks more ideas: ones that use your leftovers first, then ones that reuse what you're buying.</li>
    <li>The <strong>✕</strong> on a planned meal takes it off the plan. Most changes like this show <em>Undo</em> for a few seconds.</li>
@@ -804,7 +804,7 @@ const HELP = [
    <li><strong>Done shopping</strong> moves the ticked items into the pantry, with amounts. If nothing is ticked it asks before moving everything, and you can undo it.</li>
    <li><strong>Share list</strong> sends the list as text, ready for Messages.</li></ul>`],
   ['fresh', 'Why some things are on a later trip', `<p>Fresh meat and fish keep about 2 days in the fridge, soft herbs and greens about 5, and hardy vegetables much longer. When a meal is scheduled several days out, buying its chicken today means it's past its best on the day.</p>
-   <ul><li>Apron works out a <strong>buy-from date</strong> for each perishable from the day it's cooked. The list splits into <em>Buy now</em> and <em>Buy [day] or later</em>.</li>
+   <ul><li>AIpron works out a <strong>buy-from date</strong> for each perishable from the day it's cooked. The list splits into <em>Buy now</em> and <em>Buy [day] or later</em>.</li>
    <li>The yellow <strong>Heads up</strong> card on the list explains which items, and which meals they're for.</li>
    <li>If one purchase can cover two meals close together, it says so. If they're too far apart, it tells you to buy twice.</li>
    <li>Buying now and freezing is always fine. Move the item to the Freezer in the pantry.</li>
@@ -813,20 +813,20 @@ const HELP = [
    <li><strong>1 week / 2 weeks</strong> changes how much you see. <strong>Today</strong> jumps back to the current week.</li>
    <li><strong>Shopping trips</strong> shows what to buy on which day. Hover over or tap an item to see why.</li>
    <li><strong>Wrap up past days:</strong> meals planned for days that have passed ask whether you cooked them, so next week starts clean.</li>
-   <li><strong>Calendar sync</strong> shows when Apple Calendar last checked in and when Apron last pushed to Google. The links and dinner time are in Settings. <a href="#/help/calendar-setup">Setup steps</a></li>
+   <li><strong>Calendar sync</strong> shows when Apple Calendar last checked in and when AIpron last pushed to Google. The links and dinner time are in Settings. <a href="#/help/calendar-setup">Setup steps</a></li>
    <li><strong>Google Calendar</strong> push is built but needs a one-time Google setup first.</li></ul>`],
-  ['ask', 'Ask Apron', `<ul><li>A chat with the AI model server chosen in Settings. If that server runs on your own network, your questions stay there unless you agree to a web search.</li>
+  ['ask', 'Ask AIpron', `<ul><li>A chat with the AI model server chosen in Settings. If that server runs on your own network, your questions stay there unless you agree to a web search.</li>
    <li>It answers from your recipes, pantry and plan. For example: "What can we make tonight in 30 minutes?" or "We have ground pork to use up. Ideas?"</li>
-   <li>If something isn't in your recipes, it offers to search the web. It checks your preferred recipe source first (set in Settings) and can save what it finds into Apron.</li>
+   <li>If something isn't in your recipes, it offers to search the web. It checks your preferred recipe source first (set in Settings) and can save what it finds into AIpron.</li>
    <li>Other assistants (Claude, for example) can use the same data. The connector address is in <a href="#/settings">Settings</a>, under Ask.</li></ul>`],
   ['add', 'Adding recipes', `<ul><li><strong>Recipes → Add recipes:</strong> type or paste a recipe with one ingredient per line and one paragraph per step. <em>Check ingredients</em> shows how each line was understood.</li>
    <li><strong>A sauce or blend:</strong> switch to <em>A sauce or blend</em> at the top of the form. Give it a kind, what it makes, and the meals it goes with, and it joins the Sauces &amp; blends library.</li>
    <li><strong>Paprika:</strong> export from Paprika (File → Export → Paprika Recipe Format) and import the file. Photos come across, and duplicates are skipped.</li>
-   <li><strong>Through an assistant:</strong> "Add these recipes to Apron", with the recipes pasted in.</li>
+   <li><strong>Through an assistant:</strong> "Add these recipes to AIpron", with the recipes pasted in.</li>
    <li>Recipes you add can be deleted. The scanned cards can't.</li></ul>`],
-  ['basics', 'Sauces & blends', `<p>Meal-kit cards often use premixed items (a house spice blend, a soy glaze, a romesco). Apron keeps a library of them under Sauces & blends. Recipes marked <em>From the cards</em> are made exactly as printed on a card. <em>Suggested home version</em> means the card only listed the ingredients, so the ratios are an estimate. Each one links to the meals that use it. To add your own, go to Recipes → Add recipes and choose <em>A sauce or blend</em>.</p>`],
-  ['data', 'Your data and backups', `<ul><li>Apron keeps everything on the server it runs on. Nothing is stored in the browser.</li>
-   <li>Recipes, photos, the pantry, the plan and cooking history live in Apron's data folder, so backing up that folder backs up everything. Settings such as the API key are kept out of the exported copy.</li>
+  ['basics', 'Sauces & blends', `<p>Meal-kit cards often use premixed items (a house spice blend, a soy glaze, a romesco). AIpron keeps a library of them under Sauces & blends. Recipes marked <em>From the cards</em> are made exactly as printed on a card. <em>Suggested home version</em> means the card only listed the ingredients, so the ratios are an estimate. Each one links to the meals that use it. To add your own, go to Recipes → Add recipes and choose <em>A sauce or blend</em>.</p>`],
+  ['data', 'Your data and backups', `<ul><li>AIpron keeps everything on the server it runs on. Nothing is stored in the browser.</li>
+   <li>Recipes, photos, the pantry, the plan and cooking history live in AIpron's data folder, so backing up that folder backs up everything. Settings such as the API key are kept out of the exported copy.</li>
    <li>The light/dark setting is the only thing stored per device.</li></ul>`],
 ];
 HELP.push(
@@ -836,14 +836,14 @@ HELP.push(
    <li><strong>Ask:</strong> which AI model server answers questions. <a href="#/help/ask-setup">More</a></li>
    <li><strong>Calendar:</strong> dinner time, the Apple Calendar link, and Google Calendar. <a href="#/help/calendar-setup">More</a></li></ul>`],
   ['measurements', 'Measurements', `<ul><li><strong>US</strong> shows amounts as printed on the cards: cups, tablespoons, ounces and °F.</li>
-   <li><strong>Metric</strong> shows liquids in ml, weights and dry goods in grams (½ cup panko becomes 30 g), and oven temperatures in °C, rounded to sensible numbers. Teaspoons and tablespoons stay as they are, since metric kitchens use them too. Counts (2 limes, 1 head of garlic) don't change, and a dry ingredient Apron doesn't know the weight of keeps its cup measure.</li>
+   <li><strong>Metric</strong> shows liquids in ml, weights and dry goods in grams (½ cup panko becomes 30 g), and oven temperatures in °C, rounded to sensible numbers. Teaspoons and tablespoons stay as they are, since metric kitchens use them too. Counts (2 limes, 1 head of garlic) don't change, and a dry ingredient AIpron doesn't know the weight of keeps its cup measure.</li>
    <li><strong>Both</strong> shows the US amount with the metric one in brackets.</li>
    <li>Shopping-list pack sizes stay in US units, which is how US stores label them.</li>
    <li>The <a href="#/measure">Measure</a> page has conversion tables, a converter and a recipe scaler.</li></ul>`],
   ['ask-setup', 'Setting up Ask', `<p>Ask sends your question, plus a summary of your recipes, pantry and plan, to an AI model server. It then answers from that.</p>
    <ol><li><strong>Request type:</strong> pick <em>OpenAI-compatible</em> for oMLX, LM Studio, Ollama, vLLM, OpenRouter or OpenAI. Pick <em>Anthropic</em> for the Claude API.</li>
    <li><strong>Server address:</strong> the base URL, usually ending in <code>/v1</code>. For oMLX it's often <code>http://host:8000/v1</code>, for Ollama <code>http://host:11434/v1</code>, and for the Claude API <code>https://api.anthropic.com/v1</code>.</li>
-   <li><strong>API key:</strong> only if the server needs one. It's stored on the Apron server, never sent back to the browser, and left out of backups.</li>
+   <li><strong>API key:</strong> only if the server needs one. It's stored on the AIpron server, never sent back to the browser, and left out of backups.</li>
    <li>Press <strong>Test connection</strong>. If it connects, the model list fills in. Pick one and save.</li></ol>
    <p>The model needs to support "tools" (function calling) to look things up. Most current open models do. With a cloud server, your questions and recipe summary are sent to that provider.</p>`],
   ['backup', 'Backup and restore', `<ul><li><strong>Household backup</strong> is a small file with your pantry, meal plans, cooking history, favorites, skipped ingredients, settings and every recipe.</li>
@@ -853,14 +853,14 @@ HELP.push(
   ['calendar-setup', 'Calendar setup', `<h3>Apple Calendar (iPhone, iPad, Mac)</h3>
    <ol><li>In Settings → Calendar, press <strong>Copy link</strong>.</li>
    <li>iPhone: Settings → Calendar → Accounts → Add Account → Other → Add Subscribed Calendar, then paste. Mac: Calendar → File → New Calendar Subscription.</li>
-   <li>Scheduled meals appear as dinner events at your dinner time and refresh about hourly. Your device needs to be able to reach Apron for the calendar to update.</li></ol>
+   <li>Scheduled meals appear as dinner events at your dinner time and refresh about hourly. Your device needs to be able to reach AIpron for the calendar to update.</li></ol>
    <h3>Google Calendar</h3>
    <p>Google won't let an app add events without a Google identity, so this needs a one-time setup in Google Cloud:</p>
    <ol><li>At console.cloud.google.com, create a project and enable the <strong>Google Calendar API</strong>.</li>
-   <li>Create a <strong>service account</strong> and download a JSON key for it. Save it as <code>gcal-key.json</code> in Apron's data folder.</li>
+   <li>Create a <strong>service account</strong> and download a JSON key for it. Save it as <code>gcal-key.json</code> in AIpron's data folder.</li>
    <li>In Google Calendar, share your calendar with the service account's email and choose <strong>Make changes to events</strong>.</li>
    <li>In Settings → Calendar, enter the calendar ID and press <strong>Push now</strong>. After that, changes push automatically.</li></ol>
-   <p>Apron adds an event for each scheduled meal, moves it when you drag the meal, and removes it if you unschedule it. Meals you've cooked stay on the calendar.</p>`]
+   <p>AIpron adds an event for each scheduled meal, moves it when you drag the meal, and removes it if you unschedule it. Meals you've cooked stay on the calendar.</p>`]
 );
 // ---------- help visuals ----------
 const IC = {
@@ -884,7 +884,7 @@ const IC = {
 };
 const icon = (k, size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k] || IC.start}</svg>`;
 const LOOP = [['pantry', 'Pantry', 'Note what you have'], ['recipes', 'Pick meals', 'Best matches first'], ['calendar', 'Give them days', 'Drag onto the week'], ['plan', 'Shop', 'One combined list'], ['cook', 'Cook', 'Step by step']];
-const loopViz = () => `<figure class="loop" aria-label="A week with Apron: pantry, pick meals, give them days, shop, cook, and the pantry updates">
+const loopViz = () => `<figure class="loop" aria-label="A week with AIpron: pantry, pick meals, give them days, shop, cook, and the pantry updates">
   <ol>${LOOP.map(([k, t, d], i) => `<li><a href="#/help/${k === 'recipes' ? 'recipes' : k === 'calendar' ? 'calendar' : k}"><span class="lic">${icon(k, 26)}</span><strong>${t}</strong><span class="small muted">${d}</span></a>${i < LOOP.length - 1 ? '<span class="larr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' : ''}</li>`).join('')}</ol>
   <figcaption class="small"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg> After you cook, the pantry updates itself, and next week starts from there.</figcaption></figure>`;
 const freshViz = () => { const D = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -898,7 +898,7 @@ const packViz = () => `<figure class="pviz" aria-label="A 1 pound pack of ground
   <div class="row small" style="justify-content:space-between"><span>1 lb pack of ground pork (16 oz)</span><span class="muted">"Use them up" suggests a meal for the 6 oz</span></div></figure>`;
 const VIZ = { start: loopViz, fresh: freshViz, plan: packViz };
 
-const HELP_GROUPS = [['Using Apron', ['start', 'recipes', 'recipe', 'cook', 'pantry', 'plan', 'fresh', 'calendar', 'ask', 'add', 'basics', 'data']], ['Settings', ['settings', 'measurements', 'ask-setup', 'calendar-setup', 'backup']]];
+const HELP_GROUPS = [['Using AIpron', ['start', 'recipes', 'recipe', 'cook', 'pantry', 'plan', 'fresh', 'calendar', 'ask', 'add', 'basics', 'data']], ['Settings', ['settings', 'measurements', 'ask-setup', 'calendar-setup', 'backup']]];
 function helpPage() {
   const id = (location.hash.match(/^#\/help\/([\w-]+)/) || [])[1];
   const H = Object.fromEntries(HELP.map((x) => [x[0], x]));
@@ -906,7 +906,7 @@ function helpPage() {
     <h2 class="aisle" style="margin:10px 0 4px">Tools</h2><a href="#/measure"><span class="hic">${icon('measurements', 18)}</span>Measure & convert</a></nav>`;
   if (!id || !H[id]) {
     app.innerHTML = `<div class="helpwrap">${nav}<div class="helpbody">
-      <h1>Help</h1><p class="muted" style="margin:0;max-width:60ch">Apron works in a weekly loop. Tap any step to read about it, or pick a topic below.</p>
+      <h1>Help</h1><p class="muted" style="margin:0;max-width:60ch">AIpron works in a weekly loop. Tap any step to read about it, or pick a topic below.</p>
       ${loopViz()}
       ${HELP_GROUPS.map(([g, ids]) => `<section class="hgroup"><h2>${esc(g)}</h2><ul class="hlist">${ids.filter((k) => k !== 'start').map((k) => `<li><a href="#/help/${k}"><span class="hic big">${icon(k, 22)}</span><span><strong>${esc(H[k][1])}</strong><span class="small muted">${esc(SUM[k] || '')}</span></span></a></li>`).join('')}</ul></section>`).join('')}
     </div></div>`;
@@ -1055,7 +1055,7 @@ async function settingsPage() {
       <label class="small row" style="gap:8px"><input type="checkbox" id="s-think" ${L.no_think ? 'checked' : ''}> Turn off "thinking" for faster answers (Qwen and similar models)</label>
       <p class="small muted" style="margin:0" id="s-llm-st">Changes here save on their own, like the rest of this page.</p>
       <h3 class="aisle">Other assistants</h3>
-      <p class="small" style="margin:0">Claude Code, Claude Desktop and other MCP clients on your network can use Apron's recipes, pantry and plan at this address: <code class="cpy">${esc(location.origin)}/mcp</code>. <a href="${APP.repo}/wiki/Using-Apron-from-Claude" target="_blank" rel="noopener">How to connect</a></p></section>
+      <p class="small" style="margin:0">Claude Code, Claude Desktop and other MCP clients on your network can use AIpron's recipes, pantry and plan at this address: <code class="cpy">${esc(location.origin)}/mcp</code>. <a href="${APP.repo}/wiki/Using-AIpron-from-Claude" target="_blank" rel="noopener">How to connect</a></p></section>
     <section class="panel stack"><div class="row" style="justify-content:space-between"><h2>Calendar</h2><a class="small" href="#/help/calendar-setup">Help</a></div>
       <label class="small row" style="gap:8px">Dinner time <input type="time" id="s-dt" value="${esc(c.dinner_time)}" class="amt" style="width:120px"></label>
       <h3 class="aisle">Apple Calendar (subscribe)</h3>
@@ -1069,7 +1069,7 @@ async function settingsPage() {
       : '<p class="small muted" style="margin:0">Not set up. Pushing to Google needs a one-time Google Cloud setup; see <a href="#/help/calendar-setup">Help</a>.</p>'}
     </section>
     <section class="panel stack" id="backup"><div class="row" style="justify-content:space-between"><h2>Backup &amp; restore</h2><a class="small" href="#/help/backup">Help</a></div>
-      <p class="small muted" style="margin:0">Download a copy of Apron to keep somewhere safe, or bring one back. The API key is never included.</p>
+      <p class="small muted" style="margin:0">Download a copy of AIpron to keep somewhere safe, or bring one back. The API key is never included.</p>
       <div class="bkgrid">
         <a class="bkopt" href="/api/backup" download><strong>Household backup</strong><span class="small muted">Pantry, meal plans, cooking history, favorites, settings and every recipe. Small file.</span></a>
         <a class="bkopt" href="/api/backup?photos=1" download><strong>Full backup</strong><span class="small muted" id="bk-size">Everything above plus all photos and card scans.</span></a>
@@ -1078,7 +1078,7 @@ async function settingsPage() {
       <div class="row"><label class="btn sm"><input type="file" id="rs-file" accept=".zip,application/zip" class="vh">Choose a backup file</label><label class="small row" style="gap:6px"><input type="checkbox" id="rs-rec" checked> Also restore recipes and photos in the file</label></div>
       <div id="rs-out" class="small" aria-live="polite"></div>
     </section>
-    <a class="panel aboutlink" href="#/about"><span><strong>About Apron</strong><span class="small muted">Version ${APP.version}, license, and ways to support it</span></span><span aria-hidden="true">→</span></a></div>`;
+    <a class="panel aboutlink" href="#/about"><span><strong>About AIpron</strong><span class="small muted">Version ${APP.version}, license, and ways to support it</span></span><span aria-hidden="true">→</span></a></div>`;
   const eg = () => { const m = S.cfg.units; $('#s-units-eg').textContent = m === 'us' ? 'Example: 1½ cups, 10 oz, 425°F' : m === 'metric' ? 'Example: 355 ml, 285 g, 220°C' : 'Example: 1½ cups (355 ml), 10 oz (285 g), 425°F (220°C)'; };
   eg();
   app.querySelector('.seg').onclick = async (e) => { const b = e.target.closest('button'); if (!b) return; await api('settings', { units: b.dataset.v }); S.cfg.units = b.dataset.v; app.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', x === b)); eg(); toast('Measurements saved'); };
@@ -1127,7 +1127,7 @@ async function settingsPage() {
 
 
 // ---------- about ----------
-const APP = { version: '0.26', repo: 'https://github.com/distantsoil/apron' };
+const APP = { version: '0.27', repo: 'https://github.com/distantsoil/apron' };
 const SUPPORT = [['Support on Ko-fi', 'https://ko-fi.com/distantsoil', '<path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17M10 11.5c-1-1-2.5-.5-2.5.8 0 1.4 2.5 2.7 2.5 2.7s2.5-1.3 2.5-2.7c0-1.3-1.5-1.8-2.5-.8z"/>'],
   ['Sponsor on GitHub', 'https://github.com/sponsors/distantsoil', '<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/>'],
   ['Give via Stripe', 'https://donate.stripe.com/00wfZg3Hhgk3bV5eFw3Je00', '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>']];
@@ -1137,16 +1137,16 @@ function aboutPage() {
     <a href="#/settings" class="small" style="text-decoration:none">← Settings</a>
     <section class="abouthead">
       <svg width="64" height="64" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#1F5C43"/><path d="M10 9c0 3 2 4 5 4s5-1 5-4M9 13h12l-1.5 9h-9z" fill="none" stroke="#F6F5F1" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      <div><h1>Apron</h1><p class="muted" style="margin:4px 0 0">Version ${APP.version}</p></div></section>
+      <div><h1><span class="ai">AI</span>pron</h1><p class="muted" style="margin:4px 0 0">Version ${APP.version}</p></div></section>
     <p class="lead">Recipes, pantry, meal plans and one shopping list for the whole house, running on your own server. Your data stays with you.</p>
     <section class="panel stack"><h2>Made by</h2>
-      <p style="margin:0">Mark Crowle-Groves. Apron started as a way to cook through a stack of meal-kit recipe cards without buying twice or wasting half a pack of anything.</p>
+      <p style="margin:0">Mark Crowle-Groves. AIpron started as a way to cook through a stack of meal-kit recipe cards without buying twice or wasting half a pack of anything.</p>
       <p class="small muted" style="margin:0">Built with AI assistance.</p></section>
-    <section class="panel stack"><h2>Keep Apron free</h2>
-      <p style="margin:0">Apron is free for households. If it saves you a shop or two, a contribution helps keep it going.</p>
+    <section class="panel stack"><h2>Keep AIpron free</h2>
+      <p style="margin:0">AIpron is free for households. If it saves you a shop or two, a contribution helps keep it going.</p>
       <div class="supgrid">${SUPPORT.map(([l, h, ic]) => `<a class="supbtn" href="${h}" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${l}</a>`).join('')}</div></section>
     <section class="panel stack"><h2>License</h2>
-      <p style="margin:0">Apron is released under the ${ext('https://polyformproject.org/licenses/noncommercial/1.0.0', 'PolyForm Noncommercial License 1.0.0')}.</p>
+      <p style="margin:0">AIpron is released under the ${ext('https://polyformproject.org/licenses/noncommercial/1.0.0', 'PolyForm Noncommercial License 1.0.0')}.</p>
       <ul class="small" style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px">
         <li>Free to use, change and share for personal, household, hobby, research and nonprofit use.</li>
         <li>Not for commercial use, such as selling it, hosting it as a paid service, or running it inside a business.</li>
@@ -1158,7 +1158,7 @@ function aboutPage() {
           .map(([t, h, d, ic]) => `<a href="${h}" target="_blank" rel="noopener"><span class="hic big"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span><strong>${t}</strong><span class="small muted">${d}</span></span></a>`).join('')}</div></section>
     <section class="panel stack"><h2>Credits</h2>
       <p class="small" style="margin:0">Type set in Bricolage Grotesque and Instrument Sans (SIL Open Font License). Built with Python, Starlette and the Model Context Protocol SDK.</p>
-      <p class="small muted" style="margin:0">Apron isn't affiliated with or endorsed by any meal-kit company. Recipe cards, photos and brand names belong to their owners.</p></section>
+      <p class="small muted" style="margin:0">AIpron isn't affiliated with or endorsed by any meal-kit company. Recipe cards, photos and brand names belong to their owners.</p></section>
     <p class="small muted" style="text-align:center;margin:0">© 2026 M Crowle-Groves</p>
   </div>`;
 }
@@ -1207,10 +1207,10 @@ async function route() {
     else if (nav === 'ingredients') await ingredientsPage();
     else await browse();
     const h1 = app.querySelector('h1')?.textContent;
-    document.title = h1 && h !== '/' ? `${h1} · Apron` : 'Apron';
+    document.title = h1 && h !== '/' ? `${h1} · AIpron` : 'AIpron';
   } catch (e) {
     const off = /fetch|network|load failed/i.test(e.message);
-    app.innerHTML = `<section class="panel stack errbox" role="alert"><h1>${off ? "Couldn't reach Apron" : "This page didn't load"}</h1>
+    app.innerHTML = `<section class="panel stack errbox" role="alert"><h1>${off ? "Couldn't reach AIpron" : "This page didn't load"}</h1>
       <p class="muted" style="margin:0">${off ? 'Check that this device is on the home network (or connected remotely), then try again.' : `${esc(e.message)}. Trying again usually fixes it.`}</p>
       <div class="row"><button type="button" class="btn primary" id="retry">Try again</button><a class="btn" href="#/">Go to Recipes</a></div></section>`;
     $('#retry').onclick = route;

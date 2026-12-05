@@ -1,4 +1,4 @@
-"""Apron: recipe database, pantry, meal planning and shopping lists.
+"""AIpron: recipe database, pantry, meal planning and shopping lists.
 Web UI (/), JSON API (/api/*) and an MCP endpoint (/mcp) share one engine.
 Recipes live as JSON files in /data/recipes (source of truth); pantry, plan and list state live in /data/state.db."""
 import os, socket, json, re, glob, sqlite3, threading, time, itertools
@@ -709,8 +709,8 @@ def ics_feed():
     p = get_plan()
     t = setting('dinner_time') or '18:00'
     hh, mm = [int(x) for x in t.split(':')]
-    lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Apron//Meal plan//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-             'X-WR-CALNAME:Apron meals', 'X-WR-TIMEZONE:' + TZNAME, 'REFRESH-INTERVAL;VALUE=DURATION:PT1H', 'X-PUBLISHED-TTL:PT1H']
+    lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AIpron//Meal plan//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+             'X-WR-CALNAME:AIpron meals', 'X-WR-TIMEZONE:' + TZNAME, 'REFRESH-INTERVAL;VALUE=DURATION:PT1H', 'X-PUBLISHED-TTL:PT1H']
     def esc(x):
         return str(x).replace('\\', '\\\\').replace(';', '\\;').replace(',', '\\,').replace('\n', '\\n')
     stamp = datetime.datetime.utcnow().strftime('%Y%m%dT%H%M%SZ')
@@ -757,7 +757,7 @@ def _gsession():
     return AuthorizedSession(cr)
 
 def gcal_push():
-    """Make the Google calendar match the scheduled meals: create, move, or remove Apron's events. Meals that were
+    """Make the Google calendar match the scheduled meals: create, move, or remove AIpron's events. Meals that were
     cooked keep their event as a record."""
     import datetime, urllib.parse
     st = gcal_status()
@@ -788,7 +788,7 @@ def gcal_push():
         body = {'summary': f"Dinner: {r['title']}", 'description': desc,
                 'start': {'dateTime': stt.isoformat(), 'timeZone': TZNAME},
                 'end': {'dateTime': en.isoformat(), 'timeZone': TZNAME},
-                'extendedProperties': {'private': {'apron_id': str(rid)}}, 'source': {'title': 'Apron', 'url': f'{pub}/#/r/{rid}'}}
+                'extendedProperties': {'private': {'apron_id': str(rid)}}, 'source': {'title': 'AIpron', 'url': f'{pub}/#/r/{rid}'}}
         try:
             if rid in have and have[rid][1]:
                 if have[rid][0] == day:
@@ -1014,7 +1014,7 @@ def parse_line(line):
     return {'name': name[:1].upper() + name[1:], 'canonical': match_canonical(name), 'qty': qty, 'unit': unit, 'note': note, 'raw': line.strip()}
 
 def recipe_from_text(title, ingredients_text='', steps_text='', servings=2, **kw):
-    """Plain-text recipe (one ingredient per line, steps separated by lines) -> Apron recipe dict."""
+    """Plain-text recipe (one ingredient per line, steps separated by lines) -> AIpron recipe dict."""
     servings = int(servings or 2) or 2
     ings = []
     for line in (ingredients_text or '').splitlines():
@@ -1549,16 +1549,16 @@ def ask_context():
         ', '.join(x['item'] for x in pantry()) or 'empty', meals,
         ', '.join(i['item'] for i in p['list']['to_buy']) or 'empty', unl, cat)
 
-SYS = ("You are Apron, the kitchen assistant for a household. Answer from their recipe collection, pantry and "
+SYS = ("You are AIpron, the kitchen assistant for a household. Answer from their recipe collection, pantry and "
        "meal plan below; use tools for details or to make changes they ask for. Be brief and practical: short sentences or "
        "bullets, no preamble. Always refer to recipes as markdown links like [Pork Udon](#/r/13). US English.\n"
        "Rules:\n"
        "1. For any 'how do I make X' or 'what's in X' question, call find_in_recipes first, then answer directly with the "
        "ingredients and method from the card (scale to the servings asked). Never offer to look something up; just look it up.\n"
-       "2. If find_in_recipes finds nothing, say plainly: \"We don't have a recipe for that in Apron. Want me to search the web?\" "
+       "2. If find_in_recipes finds nothing, say plainly: \"We don't have a recipe for that in AIpron. Want me to search the web?\" "
        "Do not search until the user says yes.\n"
        "3. When the user agrees, call web_search, prefer a result from the household's preferred source if there is one, read it with fetch_page, and give the recipe with "
-       "its source link. Then offer to save it to Apron (save_recipe) and only save if they say so.\n"
+       "its source link. Then offer to save it to AIpron (save_recipe) and only save if they say so.\n"
        "4. Never invent quantities. If a source lacks them, say so.\n\n")
 
 def _run_tool(fn, args):
@@ -1731,7 +1731,7 @@ def inspect_backup(data):
     z = zipfile.ZipFile(io.BytesIO(data))
     m = json.loads(z.read('manifest.json'))
     if m.get('app') != 'apron':
-        raise ValueError('This file is not an Apron backup.')
+        raise ValueError('This file is not an AIpron backup.')
     return z, m
 
 def restore_backup(data, recipes=True):

@@ -2,7 +2,7 @@
   <img src="app/web/favicon.svg" width="72" alt="">
 </p>
 
-<h1 align="center">Apron</h1>
+<h1 align="center">AIpron</h1>
 
 <p align="center">
   <strong>Recipes, pantry, meal plans and one shopping list for the whole house.</strong><br>
@@ -40,10 +40,10 @@ docker compose up -d
 Open **http://localhost:8000** (or your server's address on port 8000). Then add your first recipes under **Recipes → Add recipes**: type or paste them, or import a Paprika export.
 
 > [!WARNING]
-> Apron has no logins. Run it on your home network or behind a VPN such as Tailscale. Don't expose it to the internet.
+> AIpron has no logins. Run it on your home network or behind a VPN such as Tailscale. Don't expose it to the internet.
 
 > [!TIP]
-> On a phone, open Apron in the browser and choose **Add to Home Screen**. It then opens like an app.
+> On a phone, open AIpron in the browser and choose **Add to Home Screen**. It then opens like an app.
 
 ## A closer look
 
@@ -67,13 +67,13 @@ Short how-tos live in the [wiki](https://github.com/distantsoil/apron/wiki):
 | [Adding recipes](https://github.com/distantsoil/apron/wiki/Adding-recipes) | Typing, pasting, Paprika, sauces and blends |
 | [Connecting an AI model](https://github.com/distantsoil/apron/wiki/Connecting-an-AI-model) | Ask with Ollama, LM Studio or Claude |
 | [Calendar sync](https://github.com/distantsoil/apron/wiki/Calendar-sync) | Meals in Apple or Google Calendar |
-| [Using Apron from Claude](https://github.com/distantsoil/apron/wiki/Using-Apron-from-Claude) | The MCP connector |
+| [Using AIpron from Claude](https://github.com/distantsoil/apron/wiki/Using-AIpron-from-Claude) | The MCP connector |
 
 Everything is also explained inside the app under **Help** (the **?** at the top).
 
 ## Support
 
-Apron is free for households. If it saves you a shop or two, you can help keep it going:
+AIpron is free for households. If it saves you a shop or two, you can help keep it going:
 
 [Ko-fi](https://ko-fi.com/distantsoil) · [GitHub Sponsors](https://github.com/sponsors/distantsoil) · [Stripe](https://donate.stripe.com/00wfZg3Hhgk3bV5eFw3Je00)
 
@@ -83,6 +83,6 @@ Found a bug or want a feature? [Open an issue](https://github.com/distantsoil/ap
 
 [PolyForm Noncommercial 1.0.0](LICENSE.md). Free for personal, household, hobby, research and nonprofit use. Not for commercial use. For a commercial license, open an issue.
 
-Apron isn't affiliated with or endorsed by any meal-kit company.
+AIpron isn't affiliated with or endorsed by any meal-kit company.
 
 <sub>© 2026 M Crowle-Groves. Built with AI assistance.</sub>

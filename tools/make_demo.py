@@ -1,4 +1,4 @@
-"""Fill an empty Apron with an invented household for screenshots and demos.
+"""Fill an empty AIpron with an invented household for screenshots and demos.
 Usage: python3 tools/make_demo.py http://127.0.0.1:8000   (needs playwright + chrome for the illustrated photos)
 Every recipe, name and picture here is made up; the pictures are drawn from scratch as SVG."""
 import sys, json, random, base64, datetime, asyncio, urllib.request as U

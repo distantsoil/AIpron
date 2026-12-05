@@ -1,4 +1,4 @@
-"""Builds app/catalog/ingredients.json: a generic starter catalog so a new Apron install can match names, sort the
+"""Builds app/catalog/ingredients.json: a generic starter catalog so a new AIpron install can match names, sort the
 list by aisle and know how long things keep. Nothing here is specific to one household or meal kit.
 Format per line: name | other names; separated | shelf days (optional, else the section default).
 Run: python3 tools/build_catalog.py [path/to/packages.json to borrow generic US pack sizes]"""
