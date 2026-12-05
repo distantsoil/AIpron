@@ -32,8 +32,8 @@
 You need Docker with Compose.
 
 ```bash
-git clone https://github.com/distantsoil/apron.git
-cd apron
+git clone https://github.com/distantsoil/aipron.git
+cd aipron
 docker compose up -d
 ```
 
