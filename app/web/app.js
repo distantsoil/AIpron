@@ -259,7 +259,13 @@ async function pantryPage() {
       </section>
     </aside>
   </div>`;
-  const add = async (names) => { if (!names.length) return; await api('pantry', { add: names, place: S.place || 'Fridge' }); toast(`Added ${names.join(', ')}`); await pantryPage(); $('#add').focus(); };
+  const add = async (names) => { if (!names.length) return; const place = S.place || 'Fridge';
+    const r = await api('pantry', { add: names, place });
+    const fixed = (r.notes || []).filter((n) => n.fixed), maybe = (r.notes || []).filter((n) => n.maybe);
+    await pantryPage(); $('#add').focus();
+    if (maybe.length) { const m = maybe[0];
+      toast(`Added "${m.typed}". Did you mean ${m.maybe}?`, { label: `Use ${m.maybe}`, fn: async () => { await api('pantry', { remove: [m.typed], add: [m.maybe], place }); toast(`Changed to ${m.maybe}`); pantryPage(); } }); }
+    else toast(`Added ${names.map((n) => (fixed.find((f) => f.typed === n.trim()) || {}).fixed || n).join(', ')}${fixed.length ? ` (fixed: ${fixed.map((f) => `${f.typed} → ${f.fixed}`).join(', ')})` : ''}`); };
   $('#addf').onsubmit = (e) => { e.preventDefault(); add($('#add').value.split(',').map((s) => s.trim()).filter(Boolean)); };
   app.querySelector('.seg').onclick = (e) => { const b = e.target.closest('button'); if (b) { S.place = b.dataset.v; app.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', x === b)); } };
   app.querySelectorAll('[data-quick]').forEach((b) => b.onclick = () => add([b.dataset.quick]));
@@ -787,7 +793,7 @@ const HELP = [
    <li><strong>Use soon</strong> is a flag for things you want to get through first.</li>
    <li><strong>Use by:</strong> perishables in the fridge or pantry get a date, which is the day they went in plus how long they usually keep. Freezer items don't. These are rules of thumb, not food-safety advice.</li>
    <li><strong>Ingredients we always skip</strong> never reach a shopping list and never count against a recipe.</li>
-   <li><strong>You can cook now / Almost there</strong> update as the pantry changes. Almost there lists recipes three or fewer items short, counting swaps you already have.</li></ul>`],
+   <li><strong>You can cook now / Almost there</strong> update as the pantry changes. Almost there lists recipes three or fewer items short, counting swaps you already have.</li><li><strong>Typos are fine.</strong> Apron recognizes common names and misspellings ("tumeric", "parmesean", "green onions"). Clear typos are corrected for you; close calls ask "Did you mean...?" and keep what you typed.</li></ul>`],
   ['plan', 'Meal plan & shopping list', `<ul><li>Use <strong>Previous</strong> and <strong>Next</strong> to plan this week, next week or later. Meal plan, List and Calendar all show the same week, and anything you add from Recipes goes into that week.</li>
    <li><strong>Suggest meals</strong> picks dinners that share ingredients, so less goes to waste. <strong>Add another meal</strong> ranks more ideas: ones that use your leftovers first, then ones that reuse what you're buying.</li>
    <li>The <strong>✕</strong> on a planned meal takes it off the plan. Most changes like this show <em>Undo</em> for a few seconds.</li>
@@ -1121,7 +1127,7 @@ async function settingsPage() {
 
 
 // ---------- about ----------
-const APP = { version: '0.25', repo: 'https://github.com/distantsoil/apron' };
+const APP = { version: '0.26', repo: 'https://github.com/distantsoil/apron' };
 const SUPPORT = [['Support on Ko-fi', 'https://ko-fi.com/distantsoil', '<path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17M10 11.5c-1-1-2.5-.5-2.5.8 0 1.4 2.5 2.7 2.5 2.7s2.5-1.3 2.5-2.7c0-1.3-1.5-1.8-2.5-.8z"/>'],
   ['Sponsor on GitHub', 'https://github.com/sponsors/distantsoil', '<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/>'],
   ['Give via Stripe', 'https://donate.stripe.com/00wfZg3Hhgk3bV5eFw3Je00', '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>']];

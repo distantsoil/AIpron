@@ -144,8 +144,9 @@ def skip_set():
 def skip_update(add=(), remove=()):
     with LOCK, db() as c:
         for a in add:
-            if canon(a):
-                c.execute('insert or ignore into skip values(?)', (canon(a),))
+            n = resolve(a)[0]
+            if n:
+                c.execute('insert or ignore into skip values(?)', (n,))
         for r in remove:
             c.execute('delete from skip where item=?', (canon(r),))
     return sorted(skip_set())
@@ -875,10 +876,15 @@ def pantry_stamp():
     except Exception:
         return None
 
+PANTRY_NOTES = []
+
 def pantry_update(add=(), remove=(), place='Pantry', use_soon=None):
+    PANTRY_NOTES.clear()
     with LOCK, db() as c:
         for a in add:
-            n = canon(a)
+            n, note = resolve(a)
+            if note:
+                PANTRY_NOTES.append(dict(note, typed=a.strip()))
             if n:
                 c.execute('insert into pantry(item,place,use_soon,added) values(?,?,?,?) on conflict(item) do update set place=excluded.place',
                           (n, place, 1 if use_soon else 0, time.strftime('%F')))
@@ -915,6 +921,48 @@ def _num(t):
 EXTRA_ALIASES = {'red pepper flakes': 'crushed red pepper flakes', 'chili flakes': 'crushed red pepper flakes', 'chile flakes': 'crushed red pepper flakes'}
 FORM_WORDS = {'powder', 'powdered', 'granulated', 'granules', 'salt', 'flakes', 'flake', 'oil', 'paste', 'seed', 'seeds', 'extract',
               'vinegar', 'sauce', 'butter', 'stock', 'broth', 'bouillon', 'dried', 'smoked', 'chips', 'jam', 'syrup', 'concentrate', 'puree', 'purée'}
+
+def norm(name):
+    """Lowercase, strip accents and stray punctuation, collapse spaces: 'Crème  Fraîche!' -> 'creme fraiche'."""
+    import unicodedata
+    n = unicodedata.normalize('NFKD', name or '').encode('ascii', 'ignore').decode().lower()
+    n = re.sub(r"[^a-z0-9&' %/.-]+", ' ', n).replace("'", '')
+    return re.sub(r'\s+', ' ', n).strip()
+
+def resolve(name):
+    """What someone typed (pantry, skip list, extras) -> (name to store, note).
+    note is None, {'fixed': known} when a clear typo was corrected, or {'maybe': known} for a close call
+    (kept as typed; the app asks "Did you mean...?")."""
+    import difflib
+    raw = norm(name)
+    if not raw:
+        return '', None
+    n = re.sub(r'^((fresh|large|small|medium|boneless|skinless|organic|whole)\s+)+', '', raw) or raw
+    for cand in (raw, n, n[:-1] if n.endswith('s') else None, n[:-2] if n.endswith('es') else None, n + 's'):
+        if cand and cand in ALIASES:
+            return ALIASES[cand], None
+    known = set(ALIASES.values()) | set(PKG)
+    if n in known:
+        return n, None
+    names = list(set(ALIASES) | known)
+    def typo_of(k):
+        # Each word that differs must look like a misspelling of its counterpart, not a different word.
+        a, b = n.split(), k.split()
+        return len(a) != len(b) or all(x == y or difflib.SequenceMatcher(None, x, y).ratio() >= 0.6 for x, y in zip(a, b))
+    hit = [k for k in difflib.get_close_matches(n, names, n=4, cutoff=0.72) if typo_of(k)][:1]
+    if hit:
+        k = hit[0]; target = ALIASES.get(k, k)
+        r = difflib.SequenceMatcher(None, n, k).ratio()
+        # Different form words mean a different product (garlic salt is not garlic powder): only ever suggest.
+        same_form = (set(n.split()) & FORM_WORDS) == (set(k.split()) & FORM_WORDS)
+        if r >= 0.86 and len(n) >= 5 and same_form:
+            return target, {'fixed': target}
+        return n, {'maybe': target}
+    # Half-typed names: 'five spi' -> 'five spice powder'
+    pre = [k for k in names if len(n) >= 4 and k.startswith(n)]
+    if len({ALIASES.get(k, k) for k in pre}) == 1:
+        return n, {'maybe': ALIASES.get(pre[0], pre[0])}
+    return n, None
 
 def match_canonical(name):
     n = re.sub(r'\(.*?\)', '', name.lower()).split(',')[0].replace('-', ' ')
@@ -1126,9 +1174,11 @@ async def a_recipe(req):
 
 @mcp.custom_route('/api/pantry', methods=['GET', 'POST'])
 async def a_pantry(req):
+    notes = []
     if req.method == 'POST':
         b = await req.json()
         pantry_update(b.get('add', []), b.get('remove', []), b.get('place', 'Pantry'), b.get('use_soon'))
+        notes = list(PANTRY_NOTES)
         if 'skip_add' in b or 'skip_remove' in b:
             skip_update(b.get('skip_add', []), b.get('skip_remove', []))
         if 'set_amount' in b:
@@ -1136,7 +1186,7 @@ async def a_pantry(req):
             with LOCK, db() as c:
                 c.execute('update pantry set qty=?, unit=? where item=?', (pa['qty'] if pa else None, (pa['unit'] or '') if pa and pa['qty'] is not None else None, b['set_amount']))
     idx = ingredient_index()
-    return J({'updated': (pantry_stamp()), 'items': [dict(p, uses=len(idx.get(p['item'], []))) for p in pantry()],
+    return J({'notes': notes, 'updated': (pantry_stamp()), 'items': [dict(p, uses=len(idx.get(p['item'], []))) for p in pantry()],
               'ready': can_make(0)[:8], 'close': [c for c in can_make(3) if c['missing']][:10],
               'common': [n for n, v in sorted(idx.items(), key=lambda kv: -len(kv[1]))[:40]], 'skip': sorted(skip_set()),
               'all_ingredients': sorted(set(idx) | set(CAT))})

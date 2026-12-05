@@ -20,6 +20,7 @@
 ## What it does
 
 - **Knows what you have.** Recipes are ranked by how much of each one is already in the pantry.
+- **Forgiving about names.** "Green onions" or "scallions", "tumeric" or "turmeric": about 750 ingredient names and common misspellings are recognized, and what you have can stand in for what a recipe asks (dried thyme for fresh, cheddar for jack).
 - **Plans the week.** Pick dinners, drag them onto days, and get one list that adds everything up and sorts it by aisle.
 - **Shops like a person.** Stores sell whole packs, so the list says "buy 1 lb, 6 oz left over" and suggests a meal to use it up. Fish and chicken go on a later trip so they're fresh on the day.
 - **Cooks with you.** Step-by-step cook mode keeps the screen on and turns "bake 20 minutes" into a timer.
