@@ -284,26 +284,42 @@ def time_ok(r, max_minutes):
 
 def search(query='', max_minutes=0, tag='', limit=100, mode=''):
     q = (query or '').lower().strip()
+    words = q.split()
     have = have_set()
     stats = cook_stats()
-    res = []
+    pool = []
     for r in (basics() if mode == 'basics' else visible()):
         if mode != 'basics' and not time_ok(r, max_minutes):
             continue
         if tag and tag.lower() not in [t.lower() for t in r.get('tags', [])]:
             continue
-        if q:
-            hay = ' '.join([r['title'], r.get('subtitle') or '', ' '.join(r.get('tags', [])),
-                            ' '.join(i['canonical'] + ' ' + (i.get('name') or '') for i in r.get('ingredients', []))]).lower()
-            if not all(w in hay for w in q.split()):
-                continue
+        pool.append(r)
+    first = set()
+    if words:
+        # Every word must appear somewhere in the recipe's title, tags or ingredients. Optional protein swaps on a
+        # card ("customized option") are left out, so "ground beef" doesn't find a pork dish that merely offers
+        # beef as a swap; they only count when nothing else matches. Recipes holding the words as one phrase
+        # ("ground beef" inside one ingredient) are listed first.
+        def units(r, opts):
+            ing = [i for i in r.get('ingredients', []) if str(i.get('group') or '').startswith('option:') == opts]
+            u = [] if opts else [r['title'], r.get('subtitle') or ''] + list(r.get('tags', []))
+            return [' '.join(x.lower().split()) for x in u + [i['canonical'] + ' ' + (i.get('name') or '') for i in ing]]
+        phrase = ' '.join(words)
+        loose = lambda us: all(any(w in u for u in us) for w in words)
+        hit = [r for r in pool if loose(units(r, False))]
+        if not hit:
+            hit = [r for r in pool if loose(units(r, False) + units(r, True))]
+        pool = hit
+        first = {r['id'] for r in pool if any(phrase in u for u in units(r, False) + units(r, True))}
+    res = []
+    for r in pool:
         c = card(r, have, stats)
         if mode == 'favorites' and not (c['fav'] or c['score'] > 0):
             continue
         if mode == 'new' and c['cooked']:
             continue
         res.append(c)
-    res.sort(key=lambda c: (-c['pct'], c['time_max'] or 999))
+    res.sort(key=lambda c: (c['id'] not in first, -c['pct'], c['time_max'] or 999))
     if mode == 'favorites':
         res.sort(key=lambda c: (not c['fav'], -c['score'], -c['cooked']))
     return res[:limit]
