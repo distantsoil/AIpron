@@ -176,6 +176,18 @@ SUBS = {
 }
 SWAPS = {}
 
+# Words that name a variety, size or labeling rather than a different ingredient, so "white onions" covers a recipe's
+# "yellow onions" and "low sodium soy sauce" covers "soy sauce". Each pattern is stripped from the front of a name.
+VARIETY = [r'low[- ]sodium', r'reduced[- ]sodium', r'less[- ]sodium', r'no[- ]salt[- ]added', r'organic', r'fresh', r'large',
+           r'jumbo', r'extra[- ]large', r'medium', r'small', r'peeled', r'pasture[- ]raised', r'free[- ]range', r'cage[- ]free',
+           r'plain', r'classic', r'original', r'brown(?= eggs?$)', r'(?:white|yellow|sweet|vidalia)(?= onions?$)',
+           r'(?:green|red|yellow|orange)(?= bell peppers?$)', r'(?:hass)(?= avocados?$)']
+VARIETY_RE = re.compile(r'^(?:(?:' + '|'.join(VARIETY) + r')\s+)+')
+
+def base_form(name):
+    n = VARIETY_RE.sub('', canon(name))
+    return n[:-1] if n.endswith('s') and not n.endswith('ss') else n
+
 def have_set():
     """Counts as 'have': pantry, staples, ingredients the household always leaves out, and anything a pantry item stands in for."""
     base = {canon(p['item']) for p in pantry()} | STAPLES | skip_set()
@@ -187,6 +199,17 @@ def have_set():
             if canon(item) in base:
                 SWAPS[need] = {'use': item, 'how': how}
                 break
+    # Same ingredient, different variety or label: a recipe's need counts as had when its plain form matches one you have.
+    plain = {}
+    for b in base:
+        plain.setdefault(base_form(b), b)
+    for r in R.values():
+        for need in r.get('needs', []):
+            if need in base or need in SWAPS:
+                continue
+            hit = plain.get(base_form(need))
+            if hit and hit != need:
+                SWAPS[need] = {'use': hit, 'how': ''}
     return base | set(SWAPS)
 
 def visible():
@@ -1202,7 +1225,7 @@ async def a_pantry(req):
             with LOCK, db() as c:
                 c.execute('update pantry set qty=?, unit=? where item=?', (pa['qty'] if pa else None, (pa['unit'] or '') if pa and pa['qty'] is not None else None, b['set_amount']))
     idx = ingredient_index()
-    return J({'notes': notes, 'updated': (pantry_stamp()), 'items': [dict(p, uses=len(idx.get(p['item'], []))) for p in pantry()],
+    return J({'notes': notes, 'updated': (pantry_stamp()), 'items': [dict(p, uses=len({i for k, ids in idx.items() if k == p['item'] or base_form(k) == base_form(p['item']) for i in ids})) for p in pantry()],
               'ready': can_make(0)[:8], 'close': [c for c in can_make(3) if c['missing']][:10],
               'common': [n for n, v in sorted(idx.items(), key=lambda kv: -len(kv[1]))[:40]], 'skip': sorted(skip_set()),
               'all_ingredients': sorted(set(idx) | set(CAT))})

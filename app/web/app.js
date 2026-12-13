@@ -232,6 +232,7 @@ async function pantryPage() {
   <div class="cols">
     <div class="mainc">
       <div><h1>Pantry &amp; fridge</h1><p class="muted" style="margin:6px 0 0;max-width:62ch">What's in the house right now. Everything here counts as "have" across recipes and shopping lists. Salt, pepper and olive oil are always assumed.</p>${savedNote(p.updated)}</div>
+      <form id="pff" role="search" class="row" style="margin:0"><label class="vh" for="pf">Search the pantry</label><input id="pf" class="text" type="search" enterkeyhint="search" style="flex:1 1 240px;max-width:420px" placeholder="Find something in the pantry" autocomplete="off"><span class="small muted" id="pfn" aria-live="polite"></span></form>
       <form class="panel stack" id="addf">
         <label for="add" style="font-weight:600">Add ingredients <span class="small muted" style="font-weight:400">(comma separated is fine)</span></label>
         <div class="row">
@@ -249,9 +250,9 @@ async function pantryPage() {
         <form id="skf" class="row"><label class="vh" for="ski">Ingredient to skip</label><input id="ski" class="text" list="allings" style="flex:1 1 200px;width:auto;min-height:42px" placeholder="e.g. capers">
           <datalist id="allings">${p.all_ingredients.map((c) => `<option value="${esc(c)}">`).join('')}</datalist><button class="btn sm">Always skip</button></form></section>
       <div class="pgrid">${groups.map(([g, its]) => `
-        <section class="panel pl stack" style="padding:18px">
+        <section class="panel pl stack" style="padding:18px" data-pgroup>
           <div class="row" style="justify-content:space-between"><h2 style="font-size:20px">${g}</h2><span class="small muted">${plural(its.length, 'item')}</span></div>
-          ${its.length ? `<ul>${its.map((i) => `<li class="prow"><span class="pname"><span style="font-weight:500">${esc(i.item)}</span><span class="small muted">in ${plural(i.uses, 'recipe')}${i.use_by ? ` · <span class="${i.use_by <= today() ? 'spoiltxt' : ''}">use by ${esc(dayLabel(i.use_by))}</span>` : ''}</span></span>
+          ${its.length ? `<ul>${its.map((i) => `<li class="prow" data-pname="${esc(i.item.toLowerCase())}"><span class="pname"><span style="font-weight:500">${esc(i.item)}</span><span class="small muted">in ${plural(i.uses, 'recipe')}${i.use_by ? ` · <span class="${i.use_by <= today() ? 'spoiltxt' : ''}">use by ${esc(dayLabel(i.use_by))}</span>` : ''}</span></span>
             <input class="amt" data-amt="${esc(i.item)}" value="${esc(i.amount || '')}" placeholder="amount" aria-label="Amount of ${esc(i.item)}">
             <button type="button" class="soon ${i.use_soon ? '' : 'off'}" data-soon="${esc(i.item)}" data-place="${g}" aria-pressed="${!!i.use_soon}">use soon</button>
             <button type="button" class="x" data-rm="${esc(i.item)}" aria-label="Used up: ${esc(i.item)}">${X}</button></li>`).join('')}</ul>` : '<p class="small muted" style="margin:0">Nothing here yet.</p>'}
@@ -277,6 +278,11 @@ async function pantryPage() {
   $('#addf').onsubmit = (e) => { e.preventDefault(); add($('#add').value.split(',').map((s) => s.trim()).filter(Boolean)); };
   app.querySelector('.seg').onclick = (e) => { const b = e.target.closest('button'); if (b) { S.place = b.dataset.v; app.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', x === b)); } };
   app.querySelectorAll('[data-quick]').forEach((b) => b.onclick = () => add([b.dataset.quick]));
+  // Pantry search: hides what doesn't match, keeps each place's heading so you see where things live.
+  const pf = $('#pf'), pfFilter = () => { const ws = pf.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
+    app.querySelectorAll('[data-pgroup]').forEach((sec) => { let k = 0; sec.querySelectorAll('[data-pname]').forEach((li) => { const on = ws.every((w) => li.dataset.pname.includes(w)); li.hidden = !on; k += on; }); sec.hidden = !!ws.length && !k; n += k; });
+    $('#pfn').textContent = ws.length ? (n ? `${plural(n, 'match', 'matches')}` : 'Not in the pantry') : ''; };
+  pf.oninput = pfFilter; $('#pff').onsubmit = (e) => { e.preventDefault(); pfFilter(); pf.blur(); $('.pgrid')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
   $('#skf').onsubmit = async (e) => { e.preventDefault(); const v = $('#ski').value.trim(); if (!v) return; await api('pantry', { skip_add: [v] }); toast(`We'll always skip ${v}`); pantryPage(); };
   app.querySelectorAll('[data-unskip]').forEach((b) => b.onclick = async () => { await undoable(`${b.dataset.unskip} is back on shopping lists`, () => api('pantry', { skip_remove: [b.dataset.unskip] })); pantryPage(); });
   app.querySelectorAll('[data-amt]').forEach((inp) => inp.onchange = async () => { await api('pantry', { set_amount: inp.dataset.amt, amount: inp.value }); toast('Saved'); });
@@ -296,7 +302,8 @@ function listText(p) {
   if (ex.length) by['Extras'] = ex;
   return 'AIpron shopping list\n\n' + Object.entries(by).map(([a, l]) => a + '\n' + l.join('\n')).join('\n\n');
 }
-const thumb = (m) => `<div class="th">${m.hero ? `<img src="${m.hero}" alt="">` : ''}</div>`;
+// The photo opens the recipe too (a bigger target than the title on a phone); the title link stays the one screen readers use.
+const thumb = (m) => `<a class="th" href="#/r/${m.id}" tabindex="-1" aria-hidden="true">${m.hero ? `<img src="${m.hero}" alt="">` : ''}</a>`;
 function headsUp(p) {
   const later = p.list.to_buy.filter((i) => i.buy_later).sort((a, b) => a.windows[0].from.localeCompare(b.windows[0].from));
   if (!later.length) {

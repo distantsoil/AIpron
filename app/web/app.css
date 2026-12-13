@@ -106,7 +106,10 @@ input.text{min-height:48px;padding:0 14px;border:1px solid #D5D3CB;border-radius
 /* plan */
 .meal{display:flex;align-items:center;gap:14px;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
 .meal.in{border:2px solid var(--green);padding:11px}
-.meal .th{width:64px;height:64px;border-radius:12px;flex:none;background:var(--ph);overflow:hidden}
+.meal .th{display:block;width:64px;height:64px;border-radius:12px;flex:none;background:var(--ph);overflow:hidden;transition:transform .15s ease,box-shadow .15s ease}
+.meal .th:hover{transform:scale(1.04)}
+.meal .th:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.meal .th{transition:none}.meal .th:hover,.meal .th:active{transform:none}}
 .meal .th img{width:100%;height:100%;object-fit:cover}
 .meal .mi{flex:1;min-width:0}
 .meal .mi a{font-weight:600;color:var(--ink);text-decoration:none}
@@ -446,3 +449,6 @@ textarea.text{border:1px solid #D5D3CB;border-radius:12px;background:var(--field
 /* AIpron wordmark: AI picked out in gold */
 .ai{color:#A6780F}
 :root[data-theme=dark] .ai{color:var(--gold)}
+
+/* Pantry search: hidden rows and empty places stay hidden whatever their display rule */
+[data-pgroup][hidden],.prow[hidden]{display:none!important}
