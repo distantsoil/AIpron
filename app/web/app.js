@@ -103,34 +103,42 @@ function recipeCard(c) {
       <div class="act">${c.basic ? '<span class="pill">Sauce or blend</span>' : planBtn(c.id)}</div>
     </div></article>`;
 }
-async function browse() {
-  const [list, pan] = await Promise.all([api('recipes?max=' + (S.time === 'long' ? 0 : S.time) + '&q=' + encodeURIComponent(S.q) + '&mode=' + (S.mode || '')), api('pantry')]);
+async function browseList() {
+  const list = await api('recipes?max=' + (S.time === 'long' ? 0 : S.time) + '&q=' + encodeURIComponent(S.q) + '&mode=' + (S.mode || ''));
   let rs = S.time === 'long' ? list.filter((c) => (c.time_max || 0) > 45) : list;
   if (S.sort === 'quick') rs = [...rs].sort((a, b) => (a.time_max || 999) - (b.time_max || 999) || b.pct - a.pct);
-  const total = list.length;
+  return { rs, total: list.length };
+}
+const browseCount = (rs, total) => rs.length === total ? plural(total, S.mode === 'basics' ? 'sauce or blend' : 'recipe', S.mode === 'basics' ? 'sauces and blends' : 'recipes') : `${rs.length} of ${total}`;
+const browseGrid = (rs) => rs.length ? `<div class="grid">${rs.map(recipeCard).join('')}</div>` : '<p class="empty">Nothing matches. Try a longer time, a different search, or add more to the pantry.</p>';
+async function browse() {
+  const [{ rs, total }, pan] = await Promise.all([browseList(), api('pantry')]);
   app.innerHTML = `
   <section class="hero">
     <div class="hero-top">
       <div><h1>What can we cook tonight?</h1>
       <p class="muted" style="margin:6px 0 0;max-width:62ch">Recipes are ranked by how much of each one you already have. ${pan.items.length ? `${plural(pan.items.length, 'item')} in the pantry.` : 'Add what you have on the <a href="#/pantry">Pantry</a> page.'}</p></div>
       <a class="btn" href="#/add">Add recipes</a>
-      <label class="sr" style="flex:1 1 280px;max-width:420px"><span class="small muted">Search recipes, ingredients, tags</span>
-        <input id="q" class="text" type="search" value="${esc(S.q)}" placeholder="e.g. salmon, poblano, tacos" autocomplete="off"></label>
+      <form id="qf" role="search" class="sr" style="flex:1 1 280px;max-width:420px;margin:0"><label><span class="small muted">Search recipes, ingredients, tags</span>
+        <input id="q" class="text" type="search" enterkeyhint="search" value="${esc(S.q)}" placeholder="e.g. salmon, poblano, tacos" autocomplete="off"></label></form>
     </div>
   </section>
   <div class="filters">
     <span class="lbl">Time</span>${seg('Cooking time', [['0', 'Any'], ['30', '≤ 30 min'], ['45', '≤ 45 min'], ['long', 'Longer']], S.time)}
     <span class="lbl">Sort</span>${seg('Sort by', [['match', 'Best match'], ['quick', 'Quickest']], S.sort)}
     <span class="lbl">Show</span>${seg('Show', [['', 'All'], ['favorites', 'Favorites'], ['new', 'Not tried'], ['basics', 'Sauces & blends']], S.mode || '')}
-    <span class="small muted">${rs.length === total ? plural(total, S.mode === 'basics' ? 'sauce or blend' : 'recipe', S.mode === 'basics' ? 'sauces and blends' : 'recipes') : `${rs.length} of ${total}`}</span>
+    <span class="small muted" id="b-count" aria-live="polite">${browseCount(rs, total)}</span>
   </div>
-  ${rs.length ? `<div class="grid">${rs.map(recipeCard).join('')}</div>` : '<p class="empty">Nothing matches. Try a longer time, a different search, or add more to the pantry.</p>'}`;
+  <div id="results">${browseGrid(rs)}</div>`;
   const segs = app.querySelectorAll('.seg');
   segs[0].onclick = (e) => { const b = e.target.closest('button'); if (b) { S.time = b.dataset.v; localStorage.setItem('t', S.time); browse(); } };
   segs[1].onclick = (e) => { const b = e.target.closest('button'); if (b) { S.sort = b.dataset.v; localStorage.setItem('s', S.sort); browse(); } };
   segs[2].onclick = (e) => { const b = e.target.closest('button'); if (b) { S.mode = b.dataset.v; browse(); } };
+  // Typing only refreshes the results, never the search box, so phone keyboards keep their place.
   const q = $('#q');
-  q.oninput = () => { clearTimeout(browse.h); browse.h = setTimeout(() => { S.q = q.value; browse().then(() => { const n = $('#q'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }); }, 250); };
+  const refresh = async () => { S.q = q.value; const seq = (refresh.n = (refresh.n || 0) + 1); const r = await browseList(); if (seq !== refresh.n || !$('#results')) return; $('#results').innerHTML = browseGrid(r.rs); $('#b-count').textContent = browseCount(r.rs, r.total); };
+  q.oninput = () => { clearTimeout(browse.h); browse.h = setTimeout(refresh, 250); };
+  $('#qf').onsubmit = async (e) => { e.preventDefault(); clearTimeout(browse.h); await refresh(); q.blur(); $('.filters')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
 }
 
 // ---------- recipe ----------
